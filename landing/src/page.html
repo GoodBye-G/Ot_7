@@ -103,6 +103,21 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
 .traits p{margin:0;color:var(--dim)}
 @media(max-width:800px){.mas{grid-template-columns:minmax(0,1fr);min-height:0}.stage{max-width:520px;width:100%;margin:0 auto}}
 
+
+/* свадьба */
+.wed-sec{position:relative;overflow:hidden;background:#f7ede6}
+.wed{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;min-height:min(100svh,920px)}
+.wstage{position:relative;aspect-ratio:600/560}
+.wstage svg,.wstage canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wstage canvas{pointer-events:none}
+#wheart{transform-box:fill-box;transform-origin:center;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.duo{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.duo li{background:var(--card);border-radius:22px;padding:16px 18px}
+.duo b{display:block;font:600 italic 28px/1 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.duo span{color:var(--dim);font-size:14px}
+button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:800px){.wed{grid-template-columns:minmax(0,1fr);min-height:0}.duo{grid-template-columns:minmax(0,1fr)}}
 /* путь */
 .route{background:var(--bg2);overflow:hidden;position:relative}
 .hwrap{overflow-x:auto;scrollbar-width:none}
@@ -161,7 +176,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .run{position:fixed;left:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:120px;height:78px;z-index:65;pointer-events:none;animation:across 2.6s linear forwards}
 .run svg{width:100%;height:100%;animation:bob .18s ease-in-out infinite alternate}
 @keyframes across{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 40px))}}
-@media(prefers-reduced-motion:reduce){.seal .rot,.breath,.sway,.miniboar svg{animation:none!important}.run,.cur{display:none!important}.snort #boarBody{animation:none}}
+@media(prefers-reduced-motion:reduce){#wheart,.seal .rot,.breath,.sway,.miniboar svg{animation:none!important}.run,.cur{display:none!important}.snort #boarBody{animation:none}}
 </style>
 </head>
 <body>
@@ -177,7 +192,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <canvas id="fx" aria-label="Портрет и кабан из точек"></canvas>
   <header class="nav"><div class="in">
     <a class="logo" href="#top"><svg viewBox="40 60 350 220" aria-hidden="true"><use href="#boarArt"/></svg>Кабан</a>
-    <nav><a href="#kaban">Зверь</a><a href="#route">Путь</a><a href="#code">Кодекс</a><a href="#contact">Связь</a></nav>
+    <nav><a href="#kaban">Зверь</a><a href="#family">Мы</a><a href="#route">Путь</a><a href="#code">Кодекс</a><a href="#contact">Связь</a></nav>
   </div></header>
   <div class="in">
     <h1 class="split" id="h1">Кабан</h1>
@@ -186,6 +201,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="seg" role="group" aria-label="Что показать">
         <button id="m-face" aria-pressed="true" class="mag">Лицо</button>
         <button id="m-boar" aria-pressed="false" class="mag">Зверь</button>
+        <button id="m-pair" aria-pressed="false" class="mag">Мы</button>
         <button id="m-word" aria-pressed="false" class="mag">Хрю</button>
       </div>
       <a class="btn mag" href="#contact">Написать <i>→</i></a>
@@ -234,6 +250,41 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li><span class="ic" style="background:#e3e8d6"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="#2e221b" stroke-width="2.2"/><circle cx="14" cy="14" r="3" fill="#2e221b"/></svg></span><div><h3>Не боится грязи</h3><p>Бездорожье, поле, лес. Колёса чистыми бывают только на витрине.</p></div></li>
         <li><span class="ic" style="background:#f7e7bf"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23S4 17 4 10a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13z" fill="none" stroke="#2e221b" stroke-width="2.2" stroke-linejoin="round"/></svg></span><div><h3>Держит своих</h3><p>Стадо не бросают. Ни в лесу, ни в городе.</p></div></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+
+<section class="wed-sec" id="family">
+  <div class="blob" data-speed="-70" style="width:40vw;height:40vw;right:-10vw;top:-6%;background:radial-gradient(circle,#f6d9c9,transparent 66%)"></div>
+  <div class="blob" data-speed="60" style="width:32vw;height:32vw;left:-10vw;bottom:-8%;background:radial-gradient(circle,#f7e7bf,transparent 66%)"></div>
+  <div class="in band wed">
+    <div class="wstage" id="wstage">
+      <svg viewBox="0 0 600 560" aria-label="Иллюстрация: он в костюме, она в свадебном платье, под цветочной аркой">
+        <circle cx="300" cy="300" r="250" fill="#fbf1ea"/>
+        <path d="M90 500V290a210 210 0 0 1 420 0v210" fill="none" stroke="#b9c4a5" stroke-width="6" stroke-linecap="round"/>
+        <g id="archFlowers"></g>
+        <ellipse cx="300" cy="502" rx="250" ry="24" fill="#dfe5d2"/>
+        <path id="wheart" d="M300 132c-10-14-34-10-34 8 0 16 22 28 34 38 12-10 34-22 34-38 0-18-24-22-34-8z" fill="#e8a598"/>
+        <g id="wGroom" transform="translate(0 30)"><use href="#groomArt"/></g>
+        <g id="wBride" transform="translate(0 30)"><use href="#brideArt"/></g>
+        <g id="wBoars">
+          <svg x="96" y="470" width="118" height="74" viewBox="40 60 350 220"><use href="#boarArt"/></svg>
+          <g transform="translate(504 470) scale(-1 1)"><svg x="0" y="0" width="118" height="74" viewBox="40 60 350 220"><use href="#boarArt"/><use href="#veilArt"/></svg></g>
+          <path d="M300 500c-4-6-14-4-14 3 0 6 9 11 14 15 5-4 14-9 14-15 0-7-10-9-14-3z" fill="#e8a598"/>
+        </g>
+      </svg>
+      <canvas id="petals" aria-hidden="true"></canvas>
+    </div>
+    <div>
+      <h2 class="split">Кабан не один</h2>
+      <p class="lead">Он в костюме с бабочкой, она в платье, с фатой и чёрным маникюром. Стадо официально стало больше.</p>
+      <ul class="duo">
+        <li><b>Он</b><span>костюм, бабочка, короткий ёжик</span></li>
+        <li><b>Она</b><span>кудри, фата, букет</span></li>
+        <li><b>Вместе</b><span>одно логово на двоих</span></li>
+      </ul>
+      <button class="btn mag" id="petalBtn" type="button">Осыпать лепестками</button>
     </div>
   </div>
 </section>
@@ -297,6 +348,54 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <path d="M300 112 196 232" stroke="#3a2c25" stroke-width="9" stroke-linecap="round"/>
     <rect x="166" y="196" width="46" height="40" rx="9" fill="#3a2c25"/><rect x="172" y="204" width="34" height="5" rx="2" fill="#5a463c"/>
   </g>
+  <g id="groomArt">
+    <ellipse cx="220" cy="470" rx="54" ry="8" fill="#2e221b" opacity=".1"/>
+    <rect x="196" y="380" width="19" height="86" rx="6" fill="#2e221b"/><rect x="225" y="380" width="19" height="86" rx="6" fill="#2e221b"/>
+    <ellipse cx="203" cy="468" rx="16" ry="6" fill="#1a1412"/><ellipse cx="238" cy="468" rx="16" ry="6" fill="#1a1412"/>
+    <path d="M178 276c-6 40-6 70 0 100" stroke="#3a2c25" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="178" cy="382" r="9" fill="#f1c9b0"/>
+    <rect x="208" y="220" width="24" height="32" fill="#f1c9b0"/>
+    <path d="M172 272c2-18 14-26 30-28h36c16 2 28 10 30 28l-6 124H178z" fill="#3a2c25"/>
+    <path d="M206 244l14 52 14-52z" fill="#fffaf3"/>
+    <path d="M204 244l16 58-24-22zM236 244l-16 58 24-22z" fill="#4c3b31"/>
+    <path d="M220 252l-13-8v16zM220 252l13-8v16z" fill="#2e221b"/><circle cx="220" cy="252" r="3.5" fill="#2e221b"/>
+    <circle cx="220" cy="322" r="3" fill="#6b5446"/><circle cx="220" cy="344" r="3" fill="#6b5446"/>
+    <circle cx="250" cy="274" r="7" fill="#f0b9a1"/><ellipse cx="245" cy="282" rx="4" ry="2.5" fill="#9fae8a"/>
+    <path d="M262 276c14 20 26 36 38 50" stroke="#3a2c25" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <ellipse cx="187" cy="194" rx="7" ry="11" fill="#e8b89f"/><ellipse cx="253" cy="194" rx="7" ry="11" fill="#e8b89f"/>
+    <ellipse cx="220" cy="190" rx="33" ry="38" fill="#f1c9b0"/>
+    <path d="M188 182c0-30 14-46 32-46s34 14 33 46c-8-10-20-16-33-16s-24 6-32 16z" fill="#a07e68"/>
+    <path d="M204 184l10-1M227 183l10 1" stroke="#6b4f40" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="210" cy="195" r="2.8" fill="#2e221b"/><circle cx="231" cy="195" r="2.8" fill="#2e221b"/>
+    <circle cx="203" cy="207" r="5" fill="#f2a99a" opacity=".55"/><circle cx="238" cy="207" r="5" fill="#f2a99a" opacity=".55"/>
+    <path d="M212 211q8 6 16 0" stroke="#a8604f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="brideArt">
+    <ellipse cx="382" cy="472" rx="110" ry="9" fill="#2e221b" opacity=".1"/>
+    <path d="M340 192c-6-48 20-80 42-80s50 32 44 80l8 128c-30 14-92 14-104 0z" fill="#8b5a3c"/>
+    <g fill="#9a6644"><circle cx="336" cy="200" r="13"/><circle cx="331" cy="226" r="14"/><circle cx="333" cy="254" r="14"/><circle cx="337" cy="282" r="14"/><circle cx="343" cy="308" r="13"/><circle cx="357" cy="326" r="12"/><circle cx="427" cy="200" r="13"/><circle cx="432" cy="226" r="14"/><circle cx="430" cy="254" r="14"/><circle cx="426" cy="282" r="14"/><circle cx="420" cy="308" r="13"/><circle cx="406" cy="326" r="12"/></g>
+    <g fill="none" stroke="#7a4c32" stroke-width="2.5" stroke-linecap="round"><path d="M331 220q6 6 0 12M333 248q6 6 0 12M337 276q6 6 0 12M432 220q-6 6 0 12M430 248q-6 6 0 12M426 276q-6 6 0 12"/></g>
+    <path d="M356 150c-34 64-50 184-44 318h142c-2-134-18-254-48-318z" fill="#fffaf3" opacity=".6"/>
+    <rect x="369" y="220" width="26" height="36" fill="#f3d2bd"/>
+    <path d="M352 252c18-10 40-10 58 0l6 46c40 50 64 120 70 172H276c6-52 30-122 70-172z" fill="#fffaf3" stroke="#eadccb" stroke-width="2"/>
+    <path d="M352 302h58" stroke="#f0b9a1" stroke-width="7" stroke-linecap="round"/>
+    <path d="M381 308v158M358 322c-14 50-24 100-28 144M404 322c14 50 24 100 28 144" stroke="#eadccb" stroke-width="2" fill="none"/>
+    <g fill="#f0dccb"><circle cx="292" cy="458" r="4"/><circle cx="312" cy="460" r="4"/><circle cx="332" cy="461" r="4"/><circle cx="352" cy="462" r="4"/><circle cx="372" cy="462" r="4"/><circle cx="392" cy="462" r="4"/><circle cx="412" cy="462" r="4"/><circle cx="432" cy="461" r="4"/><circle cx="452" cy="460" r="4"/><circle cx="470" cy="458" r="4"/></g>
+    <path d="M356 262c-20 18-36 40-50 62" stroke="#f3d2bd" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <circle cx="303" cy="328" r="11" fill="#f1c9b0"/>
+    <path d="M407 262c12 20 14 40 8 58" stroke="#f3d2bd" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <g><ellipse cx="398" cy="346" rx="9" ry="4" fill="#9fae8a" transform="rotate(-30 398 346)"/><ellipse cx="430" cy="348" rx="9" ry="4" fill="#9fae8a" transform="rotate(30 430 348)"/>
+      <circle cx="404" cy="326" r="12" fill="#f0b9a1"/><circle cx="421" cy="322" r="11" fill="#fffaf3" stroke="#eadccb"/><circle cx="412" cy="340" r="11" fill="#f2d89a"/><circle cx="427" cy="338" r="9" fill="#e8a598"/>
+      <path d="M414 350l-6 22M416 350l8 22" stroke="#f0b9a1" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#1a1412"><ellipse cx="408" cy="312" rx="2.2" ry="4.5" transform="rotate(-20 408 312)"/><ellipse cx="414" cy="310" rx="2.2" ry="4.5" transform="rotate(-8 414 310)"/><ellipse cx="420" cy="311" rx="2.2" ry="4.5" transform="rotate(6 420 311)"/></g></g>
+    <ellipse cx="381" cy="190" rx="30" ry="36" fill="#f3d2bd"/>
+    <path d="M350 188c0-36 16-52 31-52s33 16 31 50c-8-20-22-28-31-28s-24 10-31 30z" fill="#8b5a3c"/>
+    <circle cx="358" cy="158" r="6" fill="#f0b9a1"/><circle cx="370" cy="150" r="6" fill="#fffaf3" stroke="#eadccb"/><circle cx="384" cy="147" r="6" fill="#f2d89a"/><circle cx="398" cy="150" r="6" fill="#e8a598"/><circle cx="408" cy="158" r="5" fill="#fffaf3" stroke="#eadccb"/>
+    <circle cx="371" cy="195" r="2.6" fill="#2e221b"/><circle cx="392" cy="195" r="2.6" fill="#2e221b"/>
+    <path d="M366 186q5-3 10 0M387 186q5-3 10 0" stroke="#7a4c32" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="364" cy="207" r="5" fill="#f2a99a" opacity=".6"/><circle cx="399" cy="207" r="5" fill="#f2a99a" opacity=".6"/>
+    <path d="M376 211q5 4 10 0" stroke="#d9826b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="veilArt"><path d="M300 96c-24 30-56 70-78 104 22 6 44 2 62-10 10-30 18-62 24-90z" fill="#fffaf3" opacity=".85"/><circle cx="302" cy="94" r="8" fill="#f0b9a1"/><circle cx="314" cy="98" r="6" fill="#fffaf3"/></g>
 </defs></svg>
 
 <script id="site-data">/*DATA*/</script>
@@ -358,24 +457,27 @@ function sample(draw, cols, rows, a, minA) {
   const px = g.getImageData(0, 0, cols, rows).data, {s, ox, oy} = fit(cols, rows, a), out = [];
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
     const i = (y * cols + x) * 4;
-    if (px[i + 3] > minA) out.push({x: ox + x * s + s / 2, y: oy + y * s + s / 2, r: Math.max(1, s * .9), c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`});
+    if (px[i + 3] > minA) out.push({x: ox + x * s + s / 2, y: oy + y * s + s / 2, r: Math.max(1, s * .9), c: px[i] > 232 && px[i + 1] > 225 && px[i + 2] > 215 ? '#dcc3b2' : `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`});
   }
   return out;
 }
-let boarImg = null;
-function loadBoar() {
-  const art = document.getElementById('boarArt').outerHTML.replace('<g id="boarArt"', '<g');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 60 350 220">${art}</svg>`;
+let boarImg = null, pairImg = null;
+const art = id => document.getElementById(id).outerHTML.replace(/ id="[^"]*"/g, '');
+function svgImg(inner, vb) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${inner}</svg>`;
   return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
 }
+const loadBoar = () => svgImg(art('boarArt'), '40 60 350 220');
+const loadPair = () => svgImg(art('groomArt') + art('brideArt'), '150 105 350 375');
 function build() {
   const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const a = area();
   shapes.face = faceShape(a);
   shapes.boar = boarImg ? sample((g, w, h) => g.drawImage(boarImg, 0, 0, w, h), 116, 73, a, 140) : [];
+  shapes.pair = pairImg ? sample((g, w, h) => g.drawImage(pairImg, 0, 0, w, h), 84, 90, a, 140) : [];
   shapes.word = sample((g, w, h) => { g.fillStyle = '#e8a598'; g.font = 'italic 600 40px "Cormorant Garamond", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Хрю!', w / 2, h / 2 + 2); }, 110, 50, a, 120);
-  const n = Math.max(shapes.face.length, shapes.boar.length, shapes.word.length);
+  const n = Math.max(shapes.face.length, shapes.boar.length, shapes.pair.length, shapes.word.length);
   while (parts.length < n) parts.push({sx: Math.random() * 2 - 1, sy: Math.random() * -1.4, x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: 1, c: INK, tx: 0, ty: 0, tr: 1, a: 1, round: 0});
   parts.length = n;
   setTargets(mode, true);
@@ -397,7 +499,7 @@ function tick(now) {
   const sc = reduce ? 0 : Math.min(1, Math.max(0, scrollY / (H || 1))) ** 1.5;
   if (sc < 1 || reduce) {
     cx.clearRect(0, 0, W, H);
-    if (auto && now - lastSwitch > 6500) setTargets(mode === 'face' ? 'boar' : mode === 'boar' ? 'word' : 'face');
+    if (auto && now - lastSwitch > 6500) setTargets(({face: 'boar', boar: 'pair', pair: 'word', word: 'face'})[mode]);
     for (const p of parts) {
       const gx = p.tx + p.sx * sc * W * .7, gy = p.ty + p.sy * sc * H * .9, dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
       if (d2 < 9000) { const d = Math.sqrt(d2) + .1, f = (95 - d) * .09; p.vx += dx / d * f; p.vy += dy / d * f; }
@@ -413,7 +515,7 @@ function tick(now) {
 hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
 hero.addEventListener('pointerleave', () => { mx = my = -9999; });
 cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top); });
-['face', 'boar', 'word'].forEach(m => document.getElementById('m-' + m).addEventListener('click', () => { auto = false; setTargets(m); if (reduce) tick(0); }));
+['face', 'boar', 'pair', 'word'].forEach(m => document.getElementById('m-' + m).addEventListener('click', () => { auto = false; setTargets(m); if (reduce) tick(0); }));
 const heroRO = new ResizeObserver(() => { build(); if (reduce) tick(0); });
 
 /* ---------- бегущая строка ---------- */
@@ -484,6 +586,44 @@ function moveMini(x) {
   const y = pathY(x), slope = (pathY(x + 4) - pathY(x - 4)) / 8;
   mini.style.transform = `translate(${x - 48}px,${y - 58}px) rotate(${Math.atan(slope) * 57.3}deg)`;
 }
+
+
+/* ---------- свадьба: арка и лепестки ---------- */
+{
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const cols = ['#f0b9a1', '#e8a598', '#fffaf3', '#f2d89a', '#f6d9c9'], pts = [];
+  for (let i = 0; i <= 24; i++) { const a = Math.PI - i / 24 * Math.PI; pts.push([300 + Math.cos(a) * 210, 290 - Math.sin(a) * 210]); }
+  for (let y = 326; y <= 490; y += 34) { pts.push([90, y]); pts.push([510, y]); }
+  document.getElementById('archFlowers').innerHTML = pts.map(([x, y]) => {
+    const r = 9 + rnd() * 8, c = cols[rnd() * cols.length | 0];
+    return `<g class="fl" transform="translate(${(x + (rnd() - .5) * 8).toFixed(1)} ${(y + (rnd() - .5) * 8).toFixed(1)})"><ellipse rx="${(r * .55).toFixed(1)}" ry="${(r * .3).toFixed(1)}" fill="#9fae8a" transform="rotate(${rnd() * 360 | 0}) translate(${r.toFixed(1)} 0)"/><circle r="${r.toFixed(1)}" fill="${c}" stroke="#eadccb" stroke-width="${c === '#fffaf3' ? 1.5 : 0}"/><circle r="${(r * .35).toFixed(1)}" fill="${c === '#f2d89a' ? '#c98b5a' : '#fbf1ea'}"/></g>`;
+  }).join('');
+}
+const pcv = document.getElementById('petals'), pctx = pcv.getContext('2d');
+let petals = [], petalOn = false, PW2 = 0, PH2 = 0;
+const PCOL = ['#f0b9a1', '#e8a598', '#fffaf3', '#f2d89a'];
+function addPetal(burst) { petals.push({x: burst ? PW2 * (.3 + Math.random() * .4) : Math.random() * PW2, y: burst ? PH2 * .2 : -20, vx: (Math.random() - .5) * (burst ? 6 : 1), vy: burst ? -2 - Math.random() * 4 : .6 + Math.random() * .8, r: 5 + Math.random() * 5, a: Math.random() * 6.28, va: (Math.random() - .5) * .1, f: Math.random() * 6.28, c: PCOL[Math.random() * 4 | 0]}); }
+function sizePetals() { const r = pcv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); PW2 = r.width; PH2 = r.height; pcv.width = PW2 * d; pcv.height = PH2 * d; pctx.setTransform(d, 0, 0, d, 0, 0); }
+function petalLoop() {
+  if (!petalOn) return;
+  pctx.clearRect(0, 0, PW2, PH2);
+  if (petals.length < 34 && Math.random() < .25) addPetal(false);
+  petals = petals.filter(p => p.y < PH2 + 30);
+  for (const p of petals) {
+    p.vy = Math.min(p.vy + .04, 1.6); p.vx *= .98; p.f += .05; p.x += p.vx + Math.sin(p.f) * .6; p.y += p.vy; p.a += p.va;
+    pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.a); pctx.scale(1, Math.abs(Math.cos(p.f)) * .7 + .3);
+    pctx.fillStyle = p.c; pctx.beginPath(); pctx.ellipse(0, 0, p.r, p.r * .6, 0, 0, 6.283); pctx.fill();
+    if (p.c === '#fffaf3') { pctx.strokeStyle = '#eadccb'; pctx.stroke(); }
+    pctx.restore();
+  }
+  requestAnimationFrame(petalLoop);
+}
+const petalRO = new ResizeObserver(sizePetals); petalRO.observe(pcv);
+if (!reduce) new IntersectionObserver(es => es.forEach(e => { const was = petalOn; petalOn = e.isIntersecting; if (petalOn && !was) requestAnimationFrame(petalLoop); })).observe(pcv);
+document.getElementById('petalBtn').addEventListener('click', () => {
+  if (reduce) return; for (let i = 0; i < 70; i++) addPetal(true);
+  if (G) G.fromTo('#wheart', {scale: 1}, {scale: 1.6, duration: .25, yoyo: true, repeat: 1, transformOrigin: '50% 50%'});
+});
 
 /* ---------- мелкие эффекты ---------- */
 const cur = document.getElementById('cur'); let cx2 = -100, cy2 = -100, tx2 = -100, ty2 = -100;
@@ -557,6 +697,13 @@ function scenes() {
       .from('#boarBody', {x: -460, rotate: -10, ease: 'power2.out'}, '<')
       .from('#bub', {scale: 0, rotate: -20, ease: 'back.out(3)'}, '-=.2')
       .from('#traits li', {x: 60, opacity: 0, stagger: .3, ease: 'power2.out'}, '<');
+    const wt = G.timeline({scrollTrigger: {trigger: '#family', start: 'top top', end: '+=120%', pin: true, scrub: 1}});
+    wt.from('#wGroom', {x: -320, ease: 'power2.out'})
+      .from('#wBride', {x: 320, ease: 'power2.out'}, '<')
+      .from('#archFlowers .fl', {scale: 0, transformOrigin: '50% 50%', stagger: .02, ease: 'back.out(2)'}, '<.1')
+      .from('#wheart', {scale: 0, transformOrigin: '50% 50%', ease: 'back.out(3)'})
+      .from('#wBoars', {y: 90, opacity: 0, ease: 'power2.out'}, '<')
+      .from('.duo li', {y: 40, opacity: 0, stagger: .2}, '<');
     layoutPath();
     const dist = () => track.scrollWidth - innerWidth;
     const h = G.to(track, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: '#route', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
@@ -569,14 +716,16 @@ function scenes() {
   });
   mm.add('(max-width: 899px)', () => {
     G.from('#traits li', {y: 40, opacity: 0, duration: .8, stagger: .12, scrollTrigger: {trigger: '#traits', start: 'top 85%', once: true}});
+    G.from(['#wGroom', '#wBride'], {x: i => i ? 200 : -200, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '#wstage', start: 'top 80%', once: true}});
+    G.from('#archFlowers .fl', {scale: 0, transformOrigin: '50% 50%', stagger: .02, duration: .5, ease: 'back.out(2)', scrollTrigger: {trigger: '#wstage', start: 'top 80%', once: true}});
     halfs.forEach((hf, i) => ST.create({trigger: cards[i], start: 'top 85%', once: true, onEnter: () => reveal(hf)}));
   });
 }
 
 /* ---------- старт ---------- */
 if (anim) document.querySelectorAll('.split').forEach(split);
-Promise.all([loadBoar(), document.fonts ? document.fonts.ready : 0]).then(([im]) => {
-  boarImg = im; build(); setTargets('face', 'snap');
+Promise.all([loadBoar(), loadPair(), document.fonts ? document.fonts.ready : 0]).then(([im, pim]) => {
+  boarImg = im; pairImg = pim; build(); setTargets('face', 'snap');
   if (!reduce) for (const p of parts) { p.x = W / 2 + (Math.random() - .5) * W; p.y = H + Math.random() * 200; }
   heroRO.observe(cv); requestAnimationFrame(tick);
   halfs.forEach(drawHalf); scenes(); intro();

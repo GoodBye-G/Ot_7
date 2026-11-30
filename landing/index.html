@@ -150,6 +150,21 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
 .traits p{margin:0;color:var(--dim)}
 @media(max-width:800px){.mas{grid-template-columns:minmax(0,1fr);min-height:0}.stage{max-width:520px;width:100%;margin:0 auto}}
 
+
+/* свадьба */
+.wed-sec{position:relative;overflow:hidden;background:#f7ede6}
+.wed{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;min-height:min(100svh,920px)}
+.wstage{position:relative;aspect-ratio:600/560}
+.wstage svg,.wstage canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wstage canvas{pointer-events:none}
+#wheart{transform-box:fill-box;transform-origin:center;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.duo{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.duo li{background:var(--card);border-radius:22px;padding:16px 18px}
+.duo b{display:block;font:600 italic 28px/1 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.duo span{color:var(--dim);font-size:14px}
+button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:800px){.wed{grid-template-columns:minmax(0,1fr);min-height:0}.duo{grid-template-columns:minmax(0,1fr)}}
 /* путь */
 .route{background:var(--bg2);overflow:hidden;position:relative}
 .hwrap{overflow-x:auto;scrollbar-width:none}
@@ -208,7 +223,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .run{position:fixed;left:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:120px;height:78px;z-index:65;pointer-events:none;animation:across 2.6s linear forwards}
 .run svg{width:100%;height:100%;animation:bob .18s ease-in-out infinite alternate}
 @keyframes across{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 40px))}}
-@media(prefers-reduced-motion:reduce){.seal .rot,.breath,.sway,.miniboar svg{animation:none!important}.run,.cur{display:none!important}.snort #boarBody{animation:none}}
+@media(prefers-reduced-motion:reduce){#wheart,.seal .rot,.breath,.sway,.miniboar svg{animation:none!important}.run,.cur{display:none!important}.snort #boarBody{animation:none}}
 </style>
 </head>
 <body>
@@ -224,7 +239,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <canvas id="fx" aria-label="Портрет и кабан из точек"></canvas>
   <header class="nav"><div class="in">
     <a class="logo" href="#top"><svg viewBox="40 60 350 220" aria-hidden="true"><use href="#boarArt"/></svg>Кабан</a>
-    <nav><a href="#kaban">Зверь</a><a href="#route">Путь</a><a href="#code">Кодекс</a><a href="#contact">Связь</a></nav>
+    <nav><a href="#kaban">Зверь</a><a href="#family">Мы</a><a href="#route">Путь</a><a href="#code">Кодекс</a><a href="#contact">Связь</a></nav>
   </div></header>
   <div class="in">
     <h1 class="split" id="h1">Кабан</h1>
@@ -233,6 +248,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="seg" role="group" aria-label="Что показать">
         <button id="m-face" aria-pressed="true" class="mag">Лицо</button>
         <button id="m-boar" aria-pressed="false" class="mag">Зверь</button>
+        <button id="m-pair" aria-pressed="false" class="mag">Мы</button>
         <button id="m-word" aria-pressed="false" class="mag">Хрю</button>
       </div>
       <a class="btn mag" href="#contact">Написать <i>→</i></a>
@@ -281,6 +297,41 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li><span class="ic" style="background:#e3e8d6"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="#2e221b" stroke-width="2.2"/><circle cx="14" cy="14" r="3" fill="#2e221b"/></svg></span><div><h3>Не боится грязи</h3><p>Бездорожье, поле, лес. Колёса чистыми бывают только на витрине.</p></div></li>
         <li><span class="ic" style="background:#f7e7bf"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23S4 17 4 10a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13z" fill="none" stroke="#2e221b" stroke-width="2.2" stroke-linejoin="round"/></svg></span><div><h3>Держит своих</h3><p>Стадо не бросают. Ни в лесу, ни в городе.</p></div></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+
+<section class="wed-sec" id="family">
+  <div class="blob" data-speed="-70" style="width:40vw;height:40vw;right:-10vw;top:-6%;background:radial-gradient(circle,#f6d9c9,transparent 66%)"></div>
+  <div class="blob" data-speed="60" style="width:32vw;height:32vw;left:-10vw;bottom:-8%;background:radial-gradient(circle,#f7e7bf,transparent 66%)"></div>
+  <div class="in band wed">
+    <div class="wstage" id="wstage">
+      <svg viewBox="0 0 600 560" aria-label="Иллюстрация: он в костюме, она в свадебном платье, под цветочной аркой">
+        <circle cx="300" cy="300" r="250" fill="#fbf1ea"/>
+        <path d="M90 500V290a210 210 0 0 1 420 0v210" fill="none" stroke="#b9c4a5" stroke-width="6" stroke-linecap="round"/>
+        <g id="archFlowers"></g>
+        <ellipse cx="300" cy="502" rx="250" ry="24" fill="#dfe5d2"/>
+        <path id="wheart" d="M300 132c-10-14-34-10-34 8 0 16 22 28 34 38 12-10 34-22 34-38 0-18-24-22-34-8z" fill="#e8a598"/>
+        <g id="wGroom" transform="translate(0 30)"><use href="#groomArt"/></g>
+        <g id="wBride" transform="translate(0 30)"><use href="#brideArt"/></g>
+        <g id="wBoars">
+          <svg x="96" y="470" width="118" height="74" viewBox="40 60 350 220"><use href="#boarArt"/></svg>
+          <g transform="translate(504 470) scale(-1 1)"><svg x="0" y="0" width="118" height="74" viewBox="40 60 350 220"><use href="#boarArt"/><use href="#veilArt"/></svg></g>
+          <path d="M300 500c-4-6-14-4-14 3 0 6 9 11 14 15 5-4 14-9 14-15 0-7-10-9-14-3z" fill="#e8a598"/>
+        </g>
+      </svg>
+      <canvas id="petals" aria-hidden="true"></canvas>
+    </div>
+    <div>
+      <h2 class="split">Кабан не один</h2>
+      <p class="lead">Он в костюме с бабочкой, она в платье, с фатой и чёрным маникюром. Стадо официально стало больше.</p>
+      <ul class="duo">
+        <li><b>Он</b><span>костюм, бабочка, короткий ёжик</span></li>
+        <li><b>Она</b><span>кудри, фата, букет</span></li>
+        <li><b>Вместе</b><span>одно логово на двоих</span></li>
+      </ul>
+      <button class="btn mag" id="petalBtn" type="button">Осыпать лепестками</button>
     </div>
   </div>
 </section>
@@ -344,6 +395,54 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <path d="M300 112 196 232" stroke="#3a2c25" stroke-width="9" stroke-linecap="round"/>
     <rect x="166" y="196" width="46" height="40" rx="9" fill="#3a2c25"/><rect x="172" y="204" width="34" height="5" rx="2" fill="#5a463c"/>
   </g>
+  <g id="groomArt">
+    <ellipse cx="220" cy="470" rx="54" ry="8" fill="#2e221b" opacity=".1"/>
+    <rect x="196" y="380" width="19" height="86" rx="6" fill="#2e221b"/><rect x="225" y="380" width="19" height="86" rx="6" fill="#2e221b"/>
+    <ellipse cx="203" cy="468" rx="16" ry="6" fill="#1a1412"/><ellipse cx="238" cy="468" rx="16" ry="6" fill="#1a1412"/>
+    <path d="M178 276c-6 40-6 70 0 100" stroke="#3a2c25" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="178" cy="382" r="9" fill="#f1c9b0"/>
+    <rect x="208" y="220" width="24" height="32" fill="#f1c9b0"/>
+    <path d="M172 272c2-18 14-26 30-28h36c16 2 28 10 30 28l-6 124H178z" fill="#3a2c25"/>
+    <path d="M206 244l14 52 14-52z" fill="#fffaf3"/>
+    <path d="M204 244l16 58-24-22zM236 244l-16 58 24-22z" fill="#4c3b31"/>
+    <path d="M220 252l-13-8v16zM220 252l13-8v16z" fill="#2e221b"/><circle cx="220" cy="252" r="3.5" fill="#2e221b"/>
+    <circle cx="220" cy="322" r="3" fill="#6b5446"/><circle cx="220" cy="344" r="3" fill="#6b5446"/>
+    <circle cx="250" cy="274" r="7" fill="#f0b9a1"/><ellipse cx="245" cy="282" rx="4" ry="2.5" fill="#9fae8a"/>
+    <path d="M262 276c14 20 26 36 38 50" stroke="#3a2c25" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <ellipse cx="187" cy="194" rx="7" ry="11" fill="#e8b89f"/><ellipse cx="253" cy="194" rx="7" ry="11" fill="#e8b89f"/>
+    <ellipse cx="220" cy="190" rx="33" ry="38" fill="#f1c9b0"/>
+    <path d="M188 182c0-30 14-46 32-46s34 14 33 46c-8-10-20-16-33-16s-24 6-32 16z" fill="#a07e68"/>
+    <path d="M204 184l10-1M227 183l10 1" stroke="#6b4f40" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="210" cy="195" r="2.8" fill="#2e221b"/><circle cx="231" cy="195" r="2.8" fill="#2e221b"/>
+    <circle cx="203" cy="207" r="5" fill="#f2a99a" opacity=".55"/><circle cx="238" cy="207" r="5" fill="#f2a99a" opacity=".55"/>
+    <path d="M212 211q8 6 16 0" stroke="#a8604f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="brideArt">
+    <ellipse cx="382" cy="472" rx="110" ry="9" fill="#2e221b" opacity=".1"/>
+    <path d="M340 192c-6-48 20-80 42-80s50 32 44 80l8 128c-30 14-92 14-104 0z" fill="#8b5a3c"/>
+    <g fill="#9a6644"><circle cx="336" cy="200" r="13"/><circle cx="331" cy="226" r="14"/><circle cx="333" cy="254" r="14"/><circle cx="337" cy="282" r="14"/><circle cx="343" cy="308" r="13"/><circle cx="357" cy="326" r="12"/><circle cx="427" cy="200" r="13"/><circle cx="432" cy="226" r="14"/><circle cx="430" cy="254" r="14"/><circle cx="426" cy="282" r="14"/><circle cx="420" cy="308" r="13"/><circle cx="406" cy="326" r="12"/></g>
+    <g fill="none" stroke="#7a4c32" stroke-width="2.5" stroke-linecap="round"><path d="M331 220q6 6 0 12M333 248q6 6 0 12M337 276q6 6 0 12M432 220q-6 6 0 12M430 248q-6 6 0 12M426 276q-6 6 0 12"/></g>
+    <path d="M356 150c-34 64-50 184-44 318h142c-2-134-18-254-48-318z" fill="#fffaf3" opacity=".6"/>
+    <rect x="369" y="220" width="26" height="36" fill="#f3d2bd"/>
+    <path d="M352 252c18-10 40-10 58 0l6 46c40 50 64 120 70 172H276c6-52 30-122 70-172z" fill="#fffaf3" stroke="#eadccb" stroke-width="2"/>
+    <path d="M352 302h58" stroke="#f0b9a1" stroke-width="7" stroke-linecap="round"/>
+    <path d="M381 308v158M358 322c-14 50-24 100-28 144M404 322c14 50 24 100 28 144" stroke="#eadccb" stroke-width="2" fill="none"/>
+    <g fill="#f0dccb"><circle cx="292" cy="458" r="4"/><circle cx="312" cy="460" r="4"/><circle cx="332" cy="461" r="4"/><circle cx="352" cy="462" r="4"/><circle cx="372" cy="462" r="4"/><circle cx="392" cy="462" r="4"/><circle cx="412" cy="462" r="4"/><circle cx="432" cy="461" r="4"/><circle cx="452" cy="460" r="4"/><circle cx="470" cy="458" r="4"/></g>
+    <path d="M356 262c-20 18-36 40-50 62" stroke="#f3d2bd" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <circle cx="303" cy="328" r="11" fill="#f1c9b0"/>
+    <path d="M407 262c12 20 14 40 8 58" stroke="#f3d2bd" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <g><ellipse cx="398" cy="346" rx="9" ry="4" fill="#9fae8a" transform="rotate(-30 398 346)"/><ellipse cx="430" cy="348" rx="9" ry="4" fill="#9fae8a" transform="rotate(30 430 348)"/>
+      <circle cx="404" cy="326" r="12" fill="#f0b9a1"/><circle cx="421" cy="322" r="11" fill="#fffaf3" stroke="#eadccb"/><circle cx="412" cy="340" r="11" fill="#f2d89a"/><circle cx="427" cy="338" r="9" fill="#e8a598"/>
+      <path d="M414 350l-6 22M416 350l8 22" stroke="#f0b9a1" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#1a1412"><ellipse cx="408" cy="312" rx="2.2" ry="4.5" transform="rotate(-20 408 312)"/><ellipse cx="414" cy="310" rx="2.2" ry="4.5" transform="rotate(-8 414 310)"/><ellipse cx="420" cy="311" rx="2.2" ry="4.5" transform="rotate(6 420 311)"/></g></g>
+    <ellipse cx="381" cy="190" rx="30" ry="36" fill="#f3d2bd"/>
+    <path d="M350 188c0-36 16-52 31-52s33 16 31 50c-8-20-22-28-31-28s-24 10-31 30z" fill="#8b5a3c"/>
+    <circle cx="358" cy="158" r="6" fill="#f0b9a1"/><circle cx="370" cy="150" r="6" fill="#fffaf3" stroke="#eadccb"/><circle cx="384" cy="147" r="6" fill="#f2d89a"/><circle cx="398" cy="150" r="6" fill="#e8a598"/><circle cx="408" cy="158" r="5" fill="#fffaf3" stroke="#eadccb"/>
+    <circle cx="371" cy="195" r="2.6" fill="#2e221b"/><circle cx="392" cy="195" r="2.6" fill="#2e221b"/>
+    <path d="M366 186q5-3 10 0M387 186q5-3 10 0" stroke="#7a4c32" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="364" cy="207" r="5" fill="#f2a99a" opacity=".6"/><circle cx="399" cy="207" r="5" fill="#f2a99a" opacity=".6"/>
+    <path d="M376 211q5 4 10 0" stroke="#d9826b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="veilArt"><path d="M300 96c-24 30-56 70-78 104 22 6 44 2 62-10 10-30 18-62 24-90z" fill="#fffaf3" opacity=".85"/><circle cx="302" cy="94" r="8" fill="#f0b9a1"/><circle cx="314" cy="98" r="6" fill="#fffaf3"/></g>
 </defs></svg>
 
 <script id="site-data">window.SITE_DATA={"face": {"w": 92, "h": 111, "d": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005>????AEB50000000000000000000000000000000000000000000000000000000000000000000000000000000007WlkjkklmjX<000000000000000000000000000000000000000000000000000000000000000000000000000004@FYptpnnjkkmrfI60000000000000000000000000000000000000000000000000000000000000000000000006=G[lqtpiefb``bgnrp_F1000000000000000000000000000000000000000000000000000000000000000000000B^lrtruskdba`[YY_hipxlC00000000000000000000000000000000000000000000000000000000000000000001Dgvxwsomlge^[YVRRZabgovhE100000000000000000000000000000000000000000000000000000000000000003Lisrpqrrkhie]VTRNRUWZ`gouiJ2000000000000000000000000000000000000000000000000000000000000000Hnpmmkighe__]WQPPPQOPW^ajmpkF00000000000000000000000000000000000000000000000000000000000000>frgaa^[YXURPONKILMLIHP[[chjq_80000000000000000000000000000000000000000000000000000000000001SnfXTTTSQOMJIIIE??==<<?DJRY\\fjK0000000000000000000000000000000000000000000000000000000000005XeYRTTSROLJHHGFC?=:8888:AGMPS_\\:00000000000000000000000000000000000000000000000000000000000:[_VSSSSROMLIGFDCA?<9999:@GMNMT`H00000000000000000000000000000000000000000000000000000000000B^^WUSRTSPMKIFEDBA?=:999;?EKMNQZM10000000000000000000000000000000000000000000000000000000006Rb]XVSRSRPKIHFFDA@?<:998:?CHLORVO4000000000000000000000000000000000000000000000000000000000?\\`\\YWSQQPNJGHEDB@?=;:9999>CGJNSUR9000000000000000000000000000000000000000000000000000000000E__\\XWTRQONLHEC@@A@?=;99:;?AFINTWU>000000000000000000000000000000000000000000000000000000002M`_[WUSQPPNNHDB@A@??@=:99;?AEIMUXXC000000000000000000000000000000000000000000000000000000006T`\\YVRQPPRRNKHCAA????=:999:>BHMUXZF00000000000000000000000000000000000000000000000000000000:Y_XVTPOPPQSPMKGDB?@?>>;:;::;?ELSXZC00000000000000000000000000000000000000000000000000000000;Y]WUSSWZYWVSSPMJEABA@AA???><>GJQWZC00000000000000000000000000000000000000000000000000000000:Y\\WTXagkbZ^^\\XVQLJGFEGHHFHJLNNLLTZD00000000000000000000000000000000000000000000000000000011=Y\\VYgqsnO>?JYfeZTSQPLSY]XVcqkecWQXA00000000000000000000000000000000000000000000000000001:@BO_ZWalnmneZ?08brf_ZYYY`piLIbqf`cgYU@01000000000000000000000000000000000000000000000000008PZT\\cYYafke]ZU>04^wnf^Z\\alvn]_cc_[]faWC0000000000000000000000000000000000000000000000000002K]cZ^`YZcm[<420460LtpbVNS_qnSDFJQWafebYL9300000000000000000000000000000000000000000000000006S^__^^X\\eq^FA=BU[LWroYG<D]kgH;4166Ink^YUOS30000000000000000000000000000000000000000000000006Snda`\\XZ_bffebbeebcfeVE<BSY_deYTWUYkdXXUYwE0000000000000000000000000000000000000000000000006Td`lfZXXYWWYYWUTTV[Z\\WNGIHLQU\\[Y[ZURPQUX_xO1000000000000000000000000000000000000000000000002MbnzkWWWWUVTQPPNNRUZ\\XLCKKFEHLMJIGEHLNTZUjP3000000000000000000000000000000000000000000000002KbpybWUWVUUSSSQMNQW^\\YLBKLHB?CHHEDEFINTZV[U:000000000000000000000000000000000000000000000004P^kt]XUWVUVUTQNKJPZ\\[VKCKOKF@??@@A@CFLT\\ZVT>000000000000000000000000000000000000000000000001M^`n\\XWXXXVSPKJJJU[[YQFBJNMICA=>??ACGMU^\\UK7000000000000000000000000000000000000000000000006Te\\fbYYZYXUQMKKKN[b[VMDAFLOLHC?<<=CILOW_\\RG2000000000000000000000000000000000000000000000005B[`^dZ[][YVRONMNS`bYUMC<BLPTNJE==?BHMRX`VNJ3000000000000000000000000000000000000000000000001EW[gbZ^_][YUSQPSWha[]VNHHLLYXRMFBCGINSY\\OUK4000000000000000000000000000000000000000000000000;W\\_a\\^`_^\\ZXUUV[kgfgha[UWP]aYULIIJLPS[[TU>10000000000000000000000000000000000000000000000000C]cna^ba`___[X[`llPOeldY^fZ\\_YSOLLOSV^ZRK3000000000000000000000000000000000000000000000000002Hbtd^cccddd`^`bfhF5;AHL\\aJR`]WSQQQTXbVRE00000000000000000000000000000000000000000000000000002;N^]bdefhgeebbelk^LHZc[JFLXa]YUTUW\\c`S80000000000000000000000000000000000000000000000000000002IZacegihghbafjopnmkYLIJMS]^]\\YXY^]J700000000000000000000000000000000000000000000000000000010:UbbcgjiecaeefdbbeaSGFLPW]^[[XXW^M00000000000000000000000000000000000000000000000000000000005QbbdfhedbgkhffbWQSRMHKQX]^YXVUW\\@0100000000000000000000000000000000000000000000000000000000;Q^ccefedflWPSVVTQSUX^clk^WUTUTYV500000000000000000000000000000000000000000000000000000000005N\\addccchkWNQSONNMKNarxwbURSUV^K000000000000000000000000000000000000000000000000000000000000LZ_eeddefdcjmiaYTQLSWSYgbWUSSZ_>010000000000000000000000000000000000000000000000000000000001M[]cefffebagqtsjeijd[PMZc\\YYY`U3000000000000000000000000000000000000000000000000000000000000N_\\bghghfdcgntyzzzpcUQV^ba]]`bC0000000000000000000000000000000000000000000000000000000000001Ob\\aikjiecefjotvtqeZUQSZ_``ag\\60000000000000000000000000000000000000000000000000000000000003Qcaajmmic`__`ba_WRRNMJNU[]`flS10000000000000000000000000000000000000000000000000000000000006Tceekopmf_ZWWSNGA>@DFHJOYdflkI0000000000000000000000000000000000000000000000000000000000000AZdgilorrka^\\VRMHFBBFGGJS_gorgC0000000000000000000000000000000000000000000000000000000000004O^ehkopstoffi`ZVRMJIJLLS\\gpupdD0000000000000000000000000000000000000000000000000000000000005Tbegmpsstvqnokgb]YTPSUYakrxukeL1000000000000000000000000000000000000000000000000000000000009TeehkpsuvxyvokkiihecdgorotypfbU70000000000000000000000000000000000000000000000000001100000:T`dfilptvwyzcFAABFHLSSSVQSmsib``A000000000000000000000000000000000000000000000000000>J=8BFCG^begilorvxyxRHNMMMLLMMNHB_pkd`cbL200000000000000000000000000000000000000000000000000=Y[X_bSB\\dfghknquwxzaZfddddeed\\Ygqkd__bbSE80000000000000000000000000000000000000000000000003D[ccbcN6Mbffhkmorvwzu[Zdccc`[W_npic`__bbTSP50000000000000000000000000000000000000000000002:L^bbbbbS4;Wffgjkmprtwzv\\Y`_YYakrnhb`_^_`^ST`H30000000000000000000000000000000000000000003>LY`baaaab\\?0C^gfhiloqsvwzu_YYctwrmhc`__^^][RWb\\M<1000000000000006834100000000000000000000:L[abaaaaaaaaO33Kbggiknpqsuwyyutvtpkgeb_^^^\\ZXN[baaYF50000000000001ESF:20000000000000000018DU`a`````````a]D08Peihjlnprtuvwvtpmkheb`_^][YYNN````a^P=2110000000007A>200000000000000005>JV^``````````````W=0:Sehiklnoprssqnlkheb`^]][XXPEYa``````XLKJC;4000000000000000000000026<EQZ_``______________`S:0;Qbhhhikmnpppmjhfc`^\\[YWWPAQ`_______`_`_]XPE:2000000000000000007BLSY^____________________^S<0:N^eeeghiiklkheb`][YWWUM?J^_____________``]WK>300000000000003AS\\^__^^^^^^^^^^^^^^^^^^^^^^^U@16GW_abbdfhhhfeb][YXVSH<H\\_^^^^^^^^^^^^^^^^_^YM>30000000004<LZ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^YH63>LV\\`abdcba`]ZYVSJ@=L\\^^^^^^^^^^^^^^^^^^^^^^YM@60000000OW]^]]]]]]]]]]]]]]]]]]]]]]]]]]]]]^\\R@56?ISY\\_`_^[XSOH@<DT]^]]]]]]]]]]]]]]]]]]]]]]^^ZQ@200000^]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]YOA86:BHMPPNJEA=>ER[^]]]]]]]]]]]]]]]]]]]]]]]]]]]]XH80000\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\]]ZTJ@979:;<>AFMU[]\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\][Q?200\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\]\\YTNMLNRVY\\]]\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\WH70[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\\\\\\\\\\\\\\\\\[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\ZO?[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[Z[[ZZ[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[WZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ[ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSTSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRSQEGRSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQD8FRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQRJ68NRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQF2:NQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPQL@GPQPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOONNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"}, "gallery": {"forest": {"w": 54, "h": 72, "d": "8PK=JOVKSXG?:67;5IKGD9425364=G=?@?HKP@EEELNEF>>@>?ETRX;9OX^]ieFKG>C=349GE7@>7@:5355=@ACFJRIDGJNROO@@B<<GRIIRD87AUc]FJ=6TUTL:8?CB8@HE;53336FIKOLSVGALMIKRIED??JLXUOE:?6;J?8:C6N[SSQLLCJA7:>@6;985OUWZTUTLDRGIJNP<A@DGBVZTMGU;88F<886>WOPYbSCLMA67868:5>R^\\`\\YLHIYT=GK<@B98;=?HOYRXK^?=@AH]LTOX]\\f^ZWM=:74371B[efS_[OIRUVMME@DA<D>;FEMYZW`n[c]HRZ]c]^bd]XZWRJG9H]b\\OJVSTeeeZZX^b[URGD?IXWRKRFchfkjjwfJ>Vf^bZNP[UWJH=\\pgbck^7EQQY\\aQZ]^cRLLAF=BDPe`BTWVgpTRYVAO]KPEY\\_bSDCTk_XPLTfVJOd[LJBVb`\\EEB@DA53CON:B\\DGT;22B?ah]bbb`N_S?Y_TRNGDGRaZ[hhdW\\SQLUH?>=BD=9B>E8@MI:236341Ntj]Yfc`_ZNRMGEA>97@KZjspjie_^LHXIA88A<5>>HIVd_E:297?2@WK79IXe^RPSKHE@=97=EKUmegjh]W[MSG;;@;77EGYWM\\gKD:6489369CC3TdaZVQIFD>;:69BSZbZYige[bZF99EG@73BENL]RLSE@59;=58P[HF^gc`XMMVTJB@CDFKWhIO^l`_iVPJ<AJB<48<KO_A;LOC<??438VSYbca]]RM[imaLRhcXH9QA=SqaMQ<P[JAFG<;6<_7KA48EEA3675274>dbY][ULSYUVCFY]TLLCE?Eb^?TXZ^RIHI=76;J8IMEA@<SA>D52974OjfZLXJIECLEA==>HNOJLM[LJT^eb[RSM@>78FAYF8NWJ?MUL:55==VggeTONLEHN?BC:?KHINKQGEV]ij`b\\[F=>5DSFWRLD;IASD@CC4368NdoeUQPLP^ZRMFEMDAHAA>GRFP]acc[DA=99@L]LTU7?BLA>CB3352;WfigRTVR[]HFOKN97=BCCABG[ed`YUJDDB=>HaYKXG6<D>25=C676:EcadMSS\\\\SQSKLA9;P]P?DC=_fWP^RHMJPTBaQJREUJ39N:85=@<RPP[H:ETTU^]QONNB=8CRO;?@DDTKATM?N\\XDA^UZ_WWL9;=FI>11?Z]HB<BPVXONJBEUOH>7;@GEB>LOGC?=D>>BEHBd_<YZOZQGHTSB:34?CPa\\ZTY^XQFEQ^NLA5:<AOOGNDCAG?=;BHFHJiJLXWSZXUKBS<651;IJeh]QZ`dhifdVUWL>559>@@MPNQGA<9HQRUGjRFDDNY[B:>VR:534KSiv\\RX]aegaVPQdSGA;?DJBM^R]E?=8BEWaV^iLNd]^UZ>4PX?0;G]utxmQVZ]_\\UQKSun\\T?;NLE>@8JGIF@D>Z[`gngI@HLb_KE=@HYessprsyiRPTXVOHLlqrsofO@JJ;9455@N@><@FDusoZBN[`M;;A]kqpnoqrrrxpZNMMMXqqmnqqrsjcN@;69828=><KJBrnjghQBED?MjooopqpprrsrwyqkmtysjlorqppqocPJ8>=2237FCKOjebfe`Y@==npopqqpppqrrsrruxwuskikprqqqppqmPACA>967;=ETcXYkdhd=@`soqpqqpppqrqppqrrrsqgilrqqqqqqpsaDGARJ6;9?=BaN8f[7JEVtrprrponnmnnnopqrrrsjfhoqqqqqqqqpqW=8?DA:9=@@Sa?O_G79httsrronnmmmmnopqqrspffirqqqqqsrqpt[<9:=G8:==HDA7;QbLNvsuursqoonnnnoppqqrriefnrqqqqqtsrrslJAJAL?8>?G9@>=SKKmuuwvswsqqpoopppppqr_cegqqqqqqqtustrt_OELKOREHB?@JGPYbuuwxxvzvsrqpppppppqseeelrqqqqrrtwutsud;67=QRSXJK=?Rc]kxvwxyyzxtsrqpppppqsrgdfqqqqqqrrswwuttrRB?GcmVIHV=CW<?oxwxxyzzywtsrqqppqo\\eedkrqqqqrrsswxuusw_?AF][GEdVO\\Z3JywwxxzzzzxutrqqppppL[fepqpqqqrrttxxuuswk<BYOIEIU?D\\aWgxwwxxyzzzxwtqqrrqrPKedisrrqqqqsuuyyvutuqMQSiZN<;DP87Anwwxxyyzzzyyvuwvtw]UaeeputtttrqruvyywututJeWWiNI@BSFNRqtwxxzzzzzyzxyyvvaXtfeluuutxxxstvxzywuttwX`[^]cZRP`cWhqpwxxyyzzzzzxyxuunmkgj[kwuswyzvuxyzyxutty^UcdeiYOUfVeqoqvxxxzzzzzyyzwysLJjmnRG^zrtxzyuyyzzxuttwkeqqken[QZ_fmqrtxyyyzzzzyyyyoVHfpoquhMfwsxyzvxxzzxutuurrooqkYNcbc`ZetvxxyyyMozxzx_Pbtrpqttxq[UhxxzwxzzzxutttwbhlaJOY[bbneYdkuzzznFpzyzxdlwppqrssrtvZjvwzyrnzyxwvwtmMYjfYM_OYfjqWQOS_jtSSyyyywzysqqsttuustyrtvyzl]zzzumhcXVJgjsaYd\\K9OPIKPRYY>Ayxzxqjikrrpje_bprerhqxzrTvm^QJNPIfVQRlonE\\@;MKHLSV]L;Anzujeagfrt`[R]T_aUe[dwzx@\\hUMJIP@_rQ8G\\sAD\\]OFDLSTXB@Hozunrmmoqshka`agkrgootyz\\Wn]SJIMTolcOLhsBJhbMEAHKQXLBSzyyyxywqqrqqsopsxxwstswzd_n_SKILbkiehpqmH=JTOGCFGNbVQpzyxvwwrpqqnpqmmquwtrrqtzubiYOKINlutlgmkhNWXUQIDGHRfhkxzywwxwqpqqnpspoqtwurrqryuTeUOLKOOW]ifgih`cgYRJGHKROO`zzywxytpqsroossrrrvvrsqquzWaTOLLS;G^jlfgl76LWSKIGMP:OkrvxyyxsrstrportsrrsvrsrqrzbaUPMNUH\\lhflfhL?NWSLIEONUuurrrvzwssuvrqpsuusrrvsrtqqygaVPNPTWciknmgmaSUURLGDN[vvstrqivrrtwussrsuvursusrvqqxiaUPOQTOqsjmljq]`^UQJGEQbwsttrrdmootxuuussuuutrtuquspxkbVQOP]unpkkhfnjfPURJFFQSwssssunpusvywvwusttuursurtupxgbVPOQ]mgmleeakiggWPJFIT`tprssrppsvxyyxxwuuuuuustrswrxfcVPOS^ff`je^dldhmWOIFOqxqqssssjkptyxyxxxwvvvvwuusrvtx^bVOOVJVeU]fdehgebVOIGWnvqqsssrkrmxyxyywxxxxxxwwwurtvuFaVMOU9DRKFLHMOke`UOHLY_voqssspoxyzyyyyxxxxwwwwwvusstxW]TLPP878845689ipfTNGPcutopssrprwzzyxyyyxxxxxxxxwusqqqwcQKRH346652:QLZheULHVdwrnpsspmtyzzyxyyyyxxwwvvvwwvuutwdOKSA6=;9744;6X_^UKIUcxpnqssoowyzzyyxxyyxxxxwwwxyyyxyoZPKSG576:54553MNPUJGTkuonrssnqzzzzyyxxxxxxyyxxyzxvusuu[MLS;323673323:JRTIGZtpoorsrovzzzyyxxxxxxxxyxvuutststvXLOR3121443313<FETLI`uooosspryzzzyyxxwwxwwxxxyvuuuttvqRLRN0000123333524SNJhunnprsouyyzzyyxxxwwxxxxxyzzywuswfLLUJ4367103311"}, "odesa": {"w": 54, "h": 72, "d": "1100004HBFJCGGJMQRKFCBAGEHMOSPOJMPLE84>66>@DBCCFB44@25000000?HEJHLMLIDGJCA@BDIHMOVWWROLJGH<3B85FEJCFBG>33?2500360=IHEKSJDBBBGIEKMILN?NQVWXJGECDFA2?84;=I@D@G?42?34005CDIEKPNHABEHJMPKNM?IQBNOQX[IJFGFJ:2<73;=HAEAF?42?341:=GIIPOGBDLNLQ@=OB<?DTUGNV[_]CJFFDG:2;63:;D@CAE@42>44@HMFMSIABGLFBHQ=8KA;;ORIGLRZ[]`NCFDE:2;73:<GDGDJB41>33>GKPPDCHOOB8>CO?:OB;@MUZaVRUW`kbKHCF<2:72:<HBDAGA41=43:DROBFOVIQ?7BIJ<8J@;MZfghifcegefhbZQ:1972:;GDEBFB51=52BNQCLSCBH_O7ABC;8GQ^ihffghikjfdgghjiP0882:;FBDCGG80=53MWGKUPB<JZO5CB?;6RkjhfggihhhgfgjihijmB692?EHGGGJC86A=<NOMO?RH>MWQ69>L::fjihhhhhijhgfijjkkjo\\8:2;DKEEEIECHOLKCMRH<QD?QZT67<E6KmijiiiiibciggkjklmmmiF<:AGKNOKKKKIJIG=HB?AQB=MWT78;C7Wnklkijjkjghfjlllmonno[JLKKIIHFEDDCAA?=CA??VG8BLN67;A9^nlmlkklljlhhlllmnoooqaDFDB@@@>=>8====GL@C;LE8BKN67:BDenlmmmmnmililoooooqqpqk?:=<@64B>;08=<<YO<@9GB8@LQ6<DEPklnonnnnnokjoqqqqrsrrpsF1<:?63?;<<@BABZM<:9GB8?GG7<G@VnjloponrminmpqrrrrttsquU5??>?AABDEFGEEUK=:9FC;C>8;=?:Yokllmotb:8_sppqrtuvuutuiEEFEEDCCB@B@?>QD=8;B>8?;=ABDFdmkjjjfP68E\\urrsstvywqmnpI@@?====?DGA>:SE=9@?<<8BIFC>FiiiihmT@NMXqtsssuuwsi[SWG:9;?FIFBD@DE;SMB?<?CF@29?:97LnkllkniXUSZpuuttuuyaW`SSLZU@>=2=SJ079UuG?AFJGA6007AEDTpmnnooqpa]govuuuuuynF^TRcttnD41Cvk24?mrBBGF?992008DIJNmsrttqqvtpuxwwvvwwwxIUVWdroug31<_R21BpqEKMBBJ:3001<EJGRckbgwwwyzyxxxwwxxxz^UVZdroqp61:<;21Fnn@N]\\Z[710006EEDFGPDfyxyyxxxxxxxyyxzsXW\\fpmuu=0;FB24Kh]2Ka`ZP700001?ECHIQHlxwxxxxxxyyyyzyzsXW]glivzD0;f^33Fb_0=YaMK1210016>8GGR8NzwvwyyyzzzzzzzzsWY_ceiuzE0@um72Eeg117HDG1LF0BV2=DHO]LetvwyzzzzzzzzzzzrWYchckuzG0@po92Dkc578<DF1TR1Xm7A^JN\\kvrlpyzzzzzzzzzzzoUXktaisyJ0>op;2Cke<=<;@F;FCJilK8G>GellllrxzzzzzzzzzyzkSZpqbjvzN0<lw>2Ab^?ISK<CI>B\\rqcF9KX`cjemzzzzzzzyyzzzzcS[d\\T]bbJ9BjwL@FIG<AXV9BR=I^xxZKEONMbcbqxuropmkmlhbagVZ\\GHD?IIIKPUVQQNME7<Q[PFWWLVhfWF@H;GebgusgcZf__``YONOO[UIJ>6JINX]\\ZYXUCL2;JW[O[jUWspe??DIPeejurcc\\_Z[]XZZRLNVN:999<>NX\\^\\[[[Wa47<MW]pucdzzfLV]PWjlpxqaa]]XZ^VWWUYNS\\`bbbcbaccce]_edd58=JX]jncipmpgVaVcsuxzp_a\\]][_VUSddVa\\\\`abcbbdehe]beef<=?M\\\\cge`RUjm_cbtyyzzm]_[^b]^VUWcY^d^\\_`^_[ZZZ\\fhhfnjB;EBSfchq^T[cfPTtzzzzrd]]Yae^\\UVZ[ag]OPRRRRV]_`]afeegd@8KL[eeff^]YZUJJ_turld`[WWdd\\XSTV`i`T545568FPVX\\___^]^PR]`^fcbiidaabdb[aWS[]YXTZgcYTRRT\\bXP:<<<=;658:=@EIOSWXZgea^_flneabaeeefSJXZWWS\\h`SSRRTX[UOE>24555555555567:V[cc`STbabbacbbbggOGZYVTV_g`PRRRTWYSSPV701233466687667T\\fegebcbdfgccpkijJI[YVTZ_ccRPRRSVXXT^nVLE?96533345667U`igighigeiigfrpadINZYXV\\^abVQRRSUY`Ubshdeb^WTOGA<8534Xdkomeeeghd^_dkkc]HR\\YWW]^a`RQQQRUXYU_ojba`__^]\\]\\]XODWhqrqgcffcca`aaabbY[]ZVW\\]a\\NOONPVXVY\\fddcdeeccdcbacdZXdmjhggfdab``abbbddc`bacghda[VSRSWWW\\\\_]\\\\\\][XVRRQOMKIWR\\dgfffdeed`^YWWVVRW_clmiPHBQcbdgjL:>=>>>??EHGIJKOPQUQL`aNIGEEEBCCA@=?@@?R_dnoePMJSacdee[Y][]_^``iooqqqrqqqWWZWTRUVWXVWZ]dcegheT_ekkijlkf^abfgagjhffdbbcfffedb`][g`ghihhggeb_abda_^]XVafkhTMLKHR_agmTCEC@????====<:989>QJMMIGFEB@?=;;:86557Ucik^41232@^_goP243323344455434555;><:876444444554454;V^biR36665:Y\\`cX846886566666667776;===<:9876654555665CUZ_gL367656SZ[]\\>24532222332245555::::988777665553221ET[afG355443NXWX]F134445555443454338888888866664465554HV_ceB232232IYWX^L233334555655555547787887766665566775JV^bc=344554CYWW]P322232334346543447788665555665556764JW^c^8455575=XWX]S543432333234345553466764566788887643KW_eS22333324QXW]T566766768765555662222111112233331224KX`fE13335553FZW]T677778978667777784555453543211122455JZac:25345674<XX^S566776667667779875565544455433233443JZb[5344433434QY]S335675655553444563333444433335334542GXcR2434444332GY\\R354444434435766877653553323332221122FWeH1223233343>WXQ333433543577788893456665644533224222FWc=01112224536SWR222332233433556894433323345656678675EV]935333000000KVQ312322331243333208888878978888875665DWV545543469543DUR62212224563234113665545565778::88875GVY633235776564DSS<59;86884323212226553555675655665667IUW957::8675454APO;8;899986;:7667558888:<:998776555658DRO345678::8897<ECB97665467888;@>:;9::::999:;;;<=<:758@LQ834468879978?=<>=:977:8779=;98;;99888898887886669<ADKVD7877787777:@@C:8876<=:9<=:9:;88"}, "city": {"w": 54, "h": 72, "d": "hcbkudooZSY[VUNNWQSIVie\\R_^RFJKKGLM]`NWMLZgPZPKMINOVZLb`fhkgkn[RZ`TSRRWPTKO^_ZQ_`NFJMNISR[cUZRTVWOPJLNIMUkpTYVYii]`f][W`ZYRYZTVTPdc[OYoXFJO`jpnmdhnljqdSLHMOJLYjoXaRKcmagj][Z]ZYdcfkkmnpq[SWc[GJPoplnrikohejldRHLOJLSioZ_UGclkdn]V`\\^Rc[]ZZ_Zdjg]WXTIKQcMPUkmUWc`]]ZQILOJLTloZX>5[tqYg\\X^`aMWPWMKSM\\hmnog^MKPbLLRijQXkeaf]OKLOJLRfi[Y74qzmTU\\X]\\XNZRVQOVS]hjj`l]NLPaNNRfkS[g``e]OLLOKMQah^P55qzND_[Y_]VOYSYQOWT_^V_[W:EOOcONRflUZfc`d^PMLOLMQcjbJ23fz:DcX\\\\[WQ\\U]SRZU][NUP91APPdQORemWZgb_c]PNMPMNQfkgY3=mzUfd_[XcYS]VaVS^V^aMQTA:LPQfSPSgnXYid^f`PONQNOUdgkX9:bpe^ck]]gTRXW\\UXSYbbQQI;INNTiTOVkq]X_^^daQQPROOSabchb^dcg`ipXY[QP[^^^]TcmlROQGOfSPWSRThmZWWTfd`QQPQNOXltnmk^nnpnorZ`ofghcijdhvzzgVWRetkkbNGD`\\]b\\Yle`TTOPNQW\\`_gjdpnpmmu^gnlikilotzzzzzxstuqonh]WQZ\\eg`dhc`]`TXUSRNMMelpvpqoqzahmmnqoknxxurzzvqnrqmkkksohnlbejgiffmbjg`aYWUMGMY[`cinojhlqqjqtroohnqllononlmijjkloommnnlkmilljfahbJD;66=ENQ]gbinqpwystpnilklnbZ\\krkjoskjrkkmlpkpchcfgdifFMNKJI@<>>@HWXajuzwxtsnm__hgd^mtmjosolppolsrmtinggdhft>>?EKONJB;8668BYwyxyywrklldkpomvuoonmnpopmutqutsnsorjq>>>=>@FLRTQH><4Rzxyzzytmmheopmlvzrnsjmronorpurrqotnskq>>?>>??>AFKRRPIixyzzzzuqnejqtsmwyonrokqoqprpuvnopnqnop@@??>>>>>=>AGLSutyzzzzurmfoqrvqxxqqmphkkjonprylrhsmsmn??>>==>>>???@>Myrwzzzzuqkirrottxysqca]`a`eb_hooprqmsiuC=>??@??>?@@B>SzrtzzzzwrilttnstxxrtTDGNU]^`cdeafnlkhlpTKA?@??@??@AB?]zurzzzzxphmstopswyvvR5869DNPPRPW\\_a``]bVVQG@@ABBDCBA>cyuuyzzzukkoqtpnrwvru[88::47:345:=?AHQVYMRTTMD?@@@?@@@mwqvvzzzuhmopspmpvzxs_LRKA=?E><978754336JKRTUSH?=>>>=DtvsxxzyzolunqspmluyvqgYPID=BCDCB>;;:::>>LLKOSTTPC>@@=FvwoqyxskmtworupmksywqgSMNOOJC>6211112764HLHILQTTSI@@?GuwquwsseoywprusnkqzwrhXTURPONMMJC;4022226GLKLKPTVWQF@Bmxtyssthsyxstvwojqyus\\GCFNSUSOLLONKB=51114FLKKKOTUVSL@azrxtsrjwzywsuwrkpyrqN>@?@CFLSVUQMLLOMG@212AMLLKMRVWWO^ytxstohwxzyxsxulpzrkF>@??A>>?FNTWTPMLLM1211@NLMKKOTWTczwuptlizwxzzswxopyokK:><<=>=;9:>ENSUSPL10121?NLLLKPUU_yzqlrmnzzwtyruzrpwpjGCA>>=====>=>?CIOVX211221>NLLMNNOayxolpqruvyuzuszwuxvmB=>>;99:<<;;;<;;=@G4311131:KMMMNJXyyrnqvtruyuzwrtwyzzW<>======>?>>>>>>=<:433101306JNLLMKczxxzvtqwytzqmtoGJcL>@?>>@???@?>????@?>2454312516HNMMLSdalztsmwyuyuss_C51>?>?>>>>>>===<>=>>=>14535213513DNLLOU\\cyusmwxuyzxpVfJ9@BA@??>?@?>>@>====>>115745435533BLKNSc\\qxqoywwxuxnjkFB@>???>>@@?>>?@@>>?=<4224435312552ANKPYWqwqoyvwuuzoraWA>>>???=>==><<=><>>??55223426204742>MKdpwupozvxuuzorxnF?AA@>>==>???BB@?@???573137532123531<MmxvvopzvyttyqpuiB?ABBA???>>>??@???>??5462246545311662;iuvworzspvszsjphJA@@A@@AA@AAA>?@?????55621234335212561Xxuwoszibyrzukqq[PI@>?>???????>?@???>64232113234310252RyuvotzY]zrywmrkXYWOB>?@@?@@?@@>?@@A@75647313643331132SytuovzRYzqxwosiVXWWTKB?BBCDBABA@@@@@45645521364465220WxtuoxtMTwrxxrsdUYWXXVPG??@@AA??@@?>A13421332325312510_xttoxnJLnuwytpUPWWVWWVTJB???@>?>>===13754242244321352gvtspygLKawvxtmOOQTWWWWXWTJB?@>>???BA22785325212873437lstrpy\\8MVuvxtmMKPRRWXXWWVVQF?>@?@??A12256656411355529mttppqX07RtuyunMEIMQRUYXXYXWVLA<=?@?=1112457684243783:nuspoqJ12;puxvoUGCJNNRVXXXXWWVRF?>>>>3132544345232351?ttqoom=474guwwrULKJJGFQTVYYYYYVUNB<=@6321243434311144Gwsqnod3443duuxsZLNLLJDLTSUXYWXZXUSKC@6211125465731133QxspmqW0253awrxu\\ILONRRKKQSUXZZZZZWURG3822337735562231SyrnlqH0155_xpwv^KOPMKNROJMSUY[Z[Z[ZWU2862226<65458321Zypolm?1122\\yotx\\PPNNLKKPPLLQSUWYZY[[Y568322488555:831[yponb69300Qzroz\\<QNKONLKOSPNRSSXZYYYX7994122564257840^wonqS13750Lysopv:8PNKMOQOQQPNQRSVZZYW45651122586458:?sqpnqJ457;1>wsshqV29MNKLORQPQPMPRSVW[ZVPFB943039<;756]vpqnoB386766pvupd\\635MRLMMOOMOPNLQTTW[\\[[^XTRGB87788:irpnoj;756495^xsusg:664MTKLLQNNORPKNRRVXWVV[]Y][XQA:44fspnq^4665565PxtqnpC7:55DUPPRRLMNSSNNQSXXZZZ]\\]]_^_WK?eurmkE0885553EsoheW8>8875IYPPQPLKKRSNMPZYYZY_`]]\\^\\^_ZZ\\[ia@;5464334Tk]>875:7792FWNLNPNLKLQOL]WX]\\^\\Z^^Z]_^aW85GaZ^VIGD=75T_R<436:35672BXOLLOMKJKRPE<;FMT^a\\^e]W^XI<2=fe`cij__[X\\[U>5811?;45437LULLNPNMNR47867:<EWSR[_aS861BSOJRNL\\a\\dmgZB925897;75428MQKMOQONO22645641723:8RW?36955410158=@MhfR@BB228<785422KVPPOROM2896557474201IVLS55669931048758S]ReU26206B64673BVPPPPP"}, "field": {"w": 54, "h": 72, "d": "NYZ[[LLOMLQND600B[XUUVZR6Xj@3@\\X\\en`Y^b_XV\\cYTaR]fSQ^\\Xa^LYaXOKNN<0000:NTWXVPBJaD000<\\bRbXlbWSQOLed[XVXfaRajNa_TX\\^bbT3000005CFIIHDLPG000009QQ`aaSOTTQRgc\\UaYZ^XPOZZWTPMcim<010000037>FFLUG3000111GPdk^VX^a_nvqlccURQS[SfglUS]]cK010000000009<NY:0000110=dbeuh_]V_io\\[mw_^g]agR_WMat]e:011000000020?]K000111213fZUnWXaTLJ]SPeteJMXspROOLWYZW3121211011208XY5110133430K]QeYZRMMNRQMdtVQYT\\`WUTKRLSG123584220108OcB01210694219WYgtjORJOOTZjiRXdkUT`^RMYPTA1358C:22746X`_>2:2206;3222[bmg`QWYVWcofcUUUhoXSYaf\\`h:2468A;24=5\\gcGH682203:4220FfzbT^lh_gtkcfh[O]\\WO]wmlqb23349=;530?pmC4722652<=52208`nj^]faqriTbmaX`_XURQRWvtT12339AB96FizT0123569=GA52320LgRMdwji]LPQNKNdpliQO[klvA01438AB=@Yzi41121145=AC52118MaINaimrq]TSMOL]xspojdzs_I81125@AAGpyA010111249@G88>L`b^SKKJP\\geXRUTMUegorunqzo`iQ<88FBBXz[0211221246>RNLIBJgj^]a\\bdaeXQUSP]QZsqsrozoggIFGMM@Iov:2211122344:ORIC>BXidqryypg]ZV]TTVTLVxwsepmeT?ELSLBVzZ052111221345N]MC<@SgXmoyspqU]XjeYb^PRzxvaUP\\J=BRXSDhu:123110121253GZI@;@cbSlmorlxOQUpjcmccaoyfSMLVH<@OWRHz\\04032211211439R@:<Cc]\\nfdesjU_ceb`horXQkaV]]]M<<=[ORw813213221220243UA;?I``de^kkoNNgtgldhnqkQ]QVc`bR?=9SIfQ021302221121041LE<BK]hldiurqOWVci\\OagpuYdT]dc_WE?<LQh3120111232022121@E?ELafYnuely\\WPKONOb_uqVWamcdh^JB?FhQ0221121223122233EH@FN_gdhrffwhRVPSO`YReX]_U]YknaME?Et?1433232212222233BJBFPeihj`huqg^WUPVsa^cIcqYkprj[PD?Hk32665543222332333>HCGRbhp^]iqsooaSJhoXlu^foudxrreSFAIW02487885322533322BPAESd_ilfdxyjeea^beUbrhdh[gisfe\\HAGB022585985323544219G@DT_YZdd_lxrebmeWZfXSKcQWkplpm`JAB7013285487335653222B@DSXYU[djcqsjoh]dijR]_a`nempythMAA31231462565245454109ACRSWYS]^\\^d`\\[`jmncluffebuvtrkQB@31111253356413526:25?DOOXcbe]d^cqi_lifhgYffm`_xr]^jUB?4113622212343025149;@IRSW^Xabc`_lldddaWVPVce\\]lpUSg[D?4168435543357769@84=AM[UXXWYTQTWbihddY]YZS_dncasgW_eLB94200000000001101249>K\\Z^V`bYRPRWWU[`WSRKNfiehlsohloSC?TOTGIPLMJIJLLHIOD8:=DXa\\V_ZZWYUTVQW[ROOVTkipikjeblzR@9>EGGRforrsuoua_h@=<:A[YZe]TXW\\YQYTYURTXXTjcfQ\\^epeiQ=;8>?DHA[ndjkgkONI?hG9CWWWVYa]\\[XZ^\\TWRWZZXVW]Vc\\]gfTO>>J?JLEAYdNdnmiROEYzLLY[W[Y]^]__YZX_YVVWZV\\[RTRQ]VSRUP@>mMCMHQYJK\\mn_QQSnfE^`XVahg^]]a^^Z[^UYW]\\\\UUSPM]QSNLV^IbiGJOVQILPbnWKOgeN]`d\\W`i__Z[_`^]U`ZY[]]YS[XOLUSSMKUccIgTIPRNIKObmOMO^h`jllba`aWZ[WY\\]\\Z_ac`^baWU[QSWUMPPTZkfVfLPSMILQghMJPTcnllkag[WYVVWPX^b\\^caa__`XPW[R]\\QVUPYhqrdLQQLILPgZMLOSRjiikbQNMUQU^ZQ[eb^g_V_`_[VWbVUaUOLMUjceWLPPLJMQhXMPOSOckijcSOOSYb]Z[\\a_dc^_^ab\\WX]bccRQLGSj^ELOQQLJMQjWIPOTLXkhhYSQRX`cbSTY[]`edea``^\\S\\^ZaSXZFRl\\BGPQPJJMQkZHPPOLOfl`RZUR\\b]_[[_]faabcbee\\\\UW_XTWU\\LLiXBCNRMJKMRm_IQQNIHT^MPYXYY\\[SV\\Zdgeba\\^faS\\WU^XY^S^WRgVCBGLHIKMRncFKQRKGHHESWX\\[X]YYZTZba\\da^baXURY\\Z]cW]]UdSCB?EIHJMShlJLRRPLHGJR[VQ\\[Yb\\X^RQX]fa_afS`W\\[SbeX`YXcRDD@CFFGLVahPOQRQQOFFLYYYVVU[YahVab]ecdge^a[\\Z\\_Z[b]ZdPFCAADD@FZX\\ULRVVQIDGSQPWUQUQX[a\\nk]cgdbk[aZWS\\ZRV_a_`LGGA>A@DP[[YVLPOLFEE[fURZROY]^ZZafljfhiYgZ]`RX]^YWXb]\\JBEA?@DMSZ[WZQQUY_`WS[bYLMTW]WY`^WZaeeg`aS]]\\]__XWT\\c_UPOMLNSTSY[Z\\ghkiifaYR^\\MRZZOVQWaJOXd^fjc[bW^\\Xf_VO[dd^gjkkkjd`aRSVghgfghWS\\[TSWOYSZcYSIPSOX^^]^[Z]YYjcYZc^_`eggfie[][QW]chffffWWbWV[MM][X[VRURWVYWJWPWYYUZ]]b^aYcddggfhg`\\`ZON^hdddeYPRNQNUORZ^UYPR[ZXPKKMU^[\\]Y`a]UXZ_ccdccfbad_^XSchccccaWRSUT^JT\\fXTWX^YKRMLR\\\\\\b`\\ed]]WZ[^cbbcgZ[i]__]cgdccca\\WLZg]\\[\\W`Z[RDROWWTXUUWS[_g]T\\`_\\\\b`acec`]dbX[\\fdccc`S_Z\\`UXR]RPNWNFIThQMO_^SU^fjdRSW[`^a`adcicZ_W[VKagccbaUYWUVaaIa[HEKIFDOZSSR_SLYcc`c_WVZW\\b`addUWWYPOQHXfcccaSOVWMNROS]LEJHFCH^b]VRQ^^]Y_TLW[WW\\aabde[_kglfiXLcdccbVIJQSQPMEGGFGJEKOPROVS][]_c\\OGWURSV_bbcjnvzywxwxrmdcc_aROL\\fOIDBEFIMFEOSMRRPSVZ\\ieQJIWW]\\QZbcqzyxxtswzzygd^Rim^MJLKJFDGHKLGCJLMOROIRXZaUYMKY^pdLKVdtyxuwxxzzxxmbSLaleOEDDJIRWVUOHMMILJOLMJSPPLY\\SYaxiMMQaxvuvvxxzwuwt]IF^jgMINEEGMLKNLLJMIMKRRWLPOPOKQQUltjNKN^ttsvxzyzxwyy_GB[liKIOKHGIKHGLKIIDKLOi]RLMSRJJNKhrsOEKbwwwxwyyyxzyxdH@WopYORONMNOLQPJQQPMNORSURTUNLPQK`iqRCIlzzzyxyyyxzzzhH>RnkRLOKMMOSOMMNNLTROIHQQ`]_RN[]UmmiZCGixxyyzzztqwyyiD=LqZHLNOOIMKJUSLMWYWPXRXT\\[_]^aaZffp_BB`ruyyyzylvxyziD=Ep]GLMOPOINVWPKTYWSVW[W]h]P\\`d_WSWn[A@`zyzyyznczyxymO??elLNROORQ\\RLOKMMNKOT"}, "niva": {"w": 54, "h": 72, "d": "D;@EBBBCADEABDEDDFD@=DNF>=<BDEEA?5554577779:;::;99::::CEFDEFDCGFFHFGHGGB@IPWF769;JFDEA=9:;;=??>?@?????>>>>>>IIGGGFECDADFEEEICBSWUG<9D<CTNGRQBMOQSWYZ\\]]]^^^^^^___^PONOOONONLJIGMMICRVVPJMOF8@GEDLKAY\\]]]]]^^___`aabbbba`QPNKNPPOPPPRNORHLVWXSOOSH;CHGDGB@VXWWWXWWY\\]]^^__``aaaPLLLIKJIKJKOONOIRV[[JGLRP=HLKLNGKYXUTVWWWZ]]]^___`aaaaPPRRPMLLLLLJIHGJVW^VGINRO>FJMNKIVYYXYXZ[\\]]]]^___``aaaSUWWVUUTSRRQOLGQXY`OHKNSP@FEGHIOXXYZ[[\\[]]]]]^___``aaaNOOONNPNNMNLMPFWX]^GEJLPDAHLONJOXZZZZ[\\\\]]]^^^_```aaaa?<<<;>==?@A?GVMZYaXBEHOVBBFJQMJ^ROX[[\\\\]]]]___````aaab==;;:<><==><IQS[]bKHT[`b[GBDEG\\faY[WZ]]]]]^__`aaaaabbbB>>==<;;:9@?EOY]ZRU^``__cbVOO\\fccggaWY]]^^___`aabbbbbbA>@@=?=@=:EIAR]XS^baaabbbcfgeddccefhe]\\]^^__``aacbbbccGGGGFIFGFBDFGY]U_babbbbbcddcbddcdffghh_ba__``aaa_____`A@?BEA@@?BB;L_YZcbccbbbbddccefcdffghhieeljheea___aaaa`EFGGGJKIFFGCV_Waedddccdcdbaefdcefgghiiia`edaa``_`aaabbLJIIJHGILLIH\\][deefddddddcdfeddghehijijdWXZ]Z[`b_\\_``_HJIJIJHJRRGF^Z`effgfeeddceffedfh_Z[amjigXVWWXUR]][WWWXIMIHKKMKOR6Id\\eegghgedeeefefedh]WXW_omiiYQTR^M8:AL;;;;OSNLMOMJL7:iOVhfghihfcbfgfggefja\\XXeonkh^PRVXE9:8788::MIFNNJPQII_I:`fhiijhfffhghigeig_c^Zgpnnkbbg^C:;:::8:97LJI@DFJPLE50@fefikljgfhhiihefjiejjg`kqoliI;96777777977NPOJLSJ70000RgeefljhhgeghhgehjjlkkpXNwonlU235566667855LOOKKF200107`deeffnkikiihgefhjjkkiqS2dsnm`534554456645GLGD<000000Cedeef`Tjqkjlmiehjiiijmh:0=rplX823333335433DFN;0000000GhffegU1>ZhjcY^ikljjihnH010Fb]Q?12233323222MQ?00000000?gfgfh[41297334YoijjihmF0108STOB12211111111E?0000000003gokhic5332<::7XpijjjhlX121>TRNC22211111222900011223331EZ`omk>13JPHFaonlkjjikd522@URMD543222223221234577789;;87<GRmO0>RPMLoonmmjjilgB>?GUSMC:::988888766MQSRRRQQ@9<=>=:?fj:FVPUTVponomkkmfEB@DRTLB<<<;::::898Df_ad`SPWR4789:8FhnaMPRcphnooommlnfD?>?LTKB<;:98887R]\\V\\NGOO929UKLKKLLWdgnkgfmrrqpoonmmpfFCABHRHC<987553<fLLlaPLRW>7;_fbfge`\\fhglhgnqppqqrrqpopkdabcREF^^[ZYZW[^72llgkljca_e^[_`[N`eabeWbtrrrqqqqoopppe]^^OEIgdefghhl];9`egfgghiiccefgQK[`]\\ciputttssrqpppopkeeVLEIfbbbaa`bb]]Qfihggec_XeghfCC\\WOWglwrsrsustrqpompuunQJFGirnmlljijkkjwyshfnvmhnrse8ITJJ\\fovrtsrtrrsuspnostbNJFFesnmmmljkihqytTGMPbufgpwX5LNIOe`owrtsrsusortrpptx\\\\PJLcqnussronorqz^DSUPPrrkmrJ8OLLYe`qwrutrtturorsposwZjNLNlppwvtmjmzvrxXWbT[U^zryw>@QPXbfbrwruurtttvppsqoqsnnOTgsppoonmntxPqyaUUR\\7C`lxg;KX^emohtwstwtsttutoqrporziZrzxmrzzysrze2oyoQMVYAHEEjcD]hlruurwvstwwsttuvroqpnrxmrxuuusmnwwpz\\0kxxhSRBJQNEJ[\\qstvvwwxutuwwutttutpopnbuzyxxyjRIKUquyg7hurtqWDQLKII]uvvxyyxwuttuwxwtttuusopoctyyyzlDBGGCPrwwOjprrwdGK9;??^suwtvxvuuttuwxxvuttttqpppsxwvxR<HEHI@^uxsclrtvnGL=89<esqqqrtutttuvwxywutsstspooouzzyK<@>CL@TvqwBVekms\\AHE;UustrposttttuvwyzxusssssqponuzyzN8522A@SyqrPS\\cgfi[OU_wytuqportstuuwyzzyvtssssrponpzyzd>@@AC>gyvwumlihihmlmrsqrupportsuvvxyyzzxvsrrrrpoorzzyyYBIG?WyxuuunVYrussutstrqqoqortstuuvxzzzxxvsrrrqoorvuutvhYWfqnoonunHCmwssuvwunknpqosutttuuxxzzyvvvtrrqooqtqppoqrrojlklmxhbapwstsuwrqsrnqosuttttuxiozyvuuussqpoqrllnrqqqponmsstmqtrvtssuxqqzumrosutttuvvcgzywuuutsqqporrqlqqpooonoqpmqonpvutuvxsotporortuttuvwyzzyxvuutsssrooyzlprpoqqpqkhnsurprsstuuutloqqoruttuuvwkfwyxwuutsttsqloxkorrqqqpqpkjowutvvvvuvtmppproruttuvwyi\\uyxwwwuttsrpqkklprqqqqqqqqluxwyxwzxtys]Y\\ptnruvvvuwzpfpzyxwwutssrpqussrrrrqrrqpqhpwuvyyyxvyu\\[`psqtvvvvxxohefsvwxyyxvutrlimlprqnonoomlctwxxxyzxyzuighprsvxyyxuohijkkj_mlhhgebf\\M[b_cikmkhjjgcmswwywyxyzvoiilkmmmif]W]dhhjml\\kVIILMO`jhdj^\\Z`\\cjimnWpvwuxuxwxzwkggfcb[VSRPRbhihhnh^jTJJNMP`ihihgig_]eikmoPouxuwwxxxxtllggfbVTWRRTbgfhijjkgRJIKNN`igfffgglljhjklLjtxwwxyywxrjghggdVRTQRS_eeefjkmfPJJKMM`hfdefdePYhhhigRetyyyxxzxxofeefedYQRQRS]defggdjbOKKLLObfedddbcVYddddeZ]huwvtvtonkeb]`\\[WRSRSS\\cdgiifi^NLLMLRddehfedbfdbdfggZY_hlmklklihc]]]ac_RTUUTZ`cefffh]NMMMLVfdbeecddceeegiiT\\cgfefjjkiic__afdbUTSTT[\\Z_cbbd]OMNOM[gdccbaacccefffeY[]]]_afhdgd_`b[Z]gWSTTU]_\\_baab]QMNNO\\b`bca_a`__`bdcdVXWWY^]_\\_`^\\_b\\VfaYTUVW[[]\\^__a_RNOOR^baaaaa`___`aaabRZXWZ^^_\\^]][\\bcb`_aWUWX[Z\\]]a`^[ROQPY__`a`_]^`_]]__`_U[]XXZ\\[]\\]]XX\\]_fjaYWWW^]Z\\Y]aa^ROQR\\b_^b`_^b`_]\\``_a"}}};</script>
@@ -405,24 +504,27 @@ function sample(draw, cols, rows, a, minA) {
   const px = g.getImageData(0, 0, cols, rows).data, {s, ox, oy} = fit(cols, rows, a), out = [];
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
     const i = (y * cols + x) * 4;
-    if (px[i + 3] > minA) out.push({x: ox + x * s + s / 2, y: oy + y * s + s / 2, r: Math.max(1, s * .9), c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`});
+    if (px[i + 3] > minA) out.push({x: ox + x * s + s / 2, y: oy + y * s + s / 2, r: Math.max(1, s * .9), c: px[i] > 232 && px[i + 1] > 225 && px[i + 2] > 215 ? '#dcc3b2' : `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`});
   }
   return out;
 }
-let boarImg = null;
-function loadBoar() {
-  const art = document.getElementById('boarArt').outerHTML.replace('<g id="boarArt"', '<g');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 60 350 220">${art}</svg>`;
+let boarImg = null, pairImg = null;
+const art = id => document.getElementById(id).outerHTML.replace(/ id="[^"]*"/g, '');
+function svgImg(inner, vb) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${inner}</svg>`;
   return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
 }
+const loadBoar = () => svgImg(art('boarArt'), '40 60 350 220');
+const loadPair = () => svgImg(art('groomArt') + art('brideArt'), '150 105 350 375');
 function build() {
   const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const a = area();
   shapes.face = faceShape(a);
   shapes.boar = boarImg ? sample((g, w, h) => g.drawImage(boarImg, 0, 0, w, h), 116, 73, a, 140) : [];
+  shapes.pair = pairImg ? sample((g, w, h) => g.drawImage(pairImg, 0, 0, w, h), 84, 90, a, 140) : [];
   shapes.word = sample((g, w, h) => { g.fillStyle = '#e8a598'; g.font = 'italic 600 40px "Cormorant Garamond", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Хрю!', w / 2, h / 2 + 2); }, 110, 50, a, 120);
-  const n = Math.max(shapes.face.length, shapes.boar.length, shapes.word.length);
+  const n = Math.max(shapes.face.length, shapes.boar.length, shapes.pair.length, shapes.word.length);
   while (parts.length < n) parts.push({sx: Math.random() * 2 - 1, sy: Math.random() * -1.4, x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: 1, c: INK, tx: 0, ty: 0, tr: 1, a: 1, round: 0});
   parts.length = n;
   setTargets(mode, true);
@@ -444,7 +546,7 @@ function tick(now) {
   const sc = reduce ? 0 : Math.min(1, Math.max(0, scrollY / (H || 1))) ** 1.5;
   if (sc < 1 || reduce) {
     cx.clearRect(0, 0, W, H);
-    if (auto && now - lastSwitch > 6500) setTargets(mode === 'face' ? 'boar' : mode === 'boar' ? 'word' : 'face');
+    if (auto && now - lastSwitch > 6500) setTargets(({face: 'boar', boar: 'pair', pair: 'word', word: 'face'})[mode]);
     for (const p of parts) {
       const gx = p.tx + p.sx * sc * W * .7, gy = p.ty + p.sy * sc * H * .9, dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
       if (d2 < 9000) { const d = Math.sqrt(d2) + .1, f = (95 - d) * .09; p.vx += dx / d * f; p.vy += dy / d * f; }
@@ -460,7 +562,7 @@ function tick(now) {
 hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
 hero.addEventListener('pointerleave', () => { mx = my = -9999; });
 cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top); });
-['face', 'boar', 'word'].forEach(m => document.getElementById('m-' + m).addEventListener('click', () => { auto = false; setTargets(m); if (reduce) tick(0); }));
+['face', 'boar', 'pair', 'word'].forEach(m => document.getElementById('m-' + m).addEventListener('click', () => { auto = false; setTargets(m); if (reduce) tick(0); }));
 const heroRO = new ResizeObserver(() => { build(); if (reduce) tick(0); });
 
 /* ---------- бегущая строка ---------- */
@@ -531,6 +633,44 @@ function moveMini(x) {
   const y = pathY(x), slope = (pathY(x + 4) - pathY(x - 4)) / 8;
   mini.style.transform = `translate(${x - 48}px,${y - 58}px) rotate(${Math.atan(slope) * 57.3}deg)`;
 }
+
+
+/* ---------- свадьба: арка и лепестки ---------- */
+{
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const cols = ['#f0b9a1', '#e8a598', '#fffaf3', '#f2d89a', '#f6d9c9'], pts = [];
+  for (let i = 0; i <= 24; i++) { const a = Math.PI - i / 24 * Math.PI; pts.push([300 + Math.cos(a) * 210, 290 - Math.sin(a) * 210]); }
+  for (let y = 326; y <= 490; y += 34) { pts.push([90, y]); pts.push([510, y]); }
+  document.getElementById('archFlowers').innerHTML = pts.map(([x, y]) => {
+    const r = 9 + rnd() * 8, c = cols[rnd() * cols.length | 0];
+    return `<g class="fl" transform="translate(${(x + (rnd() - .5) * 8).toFixed(1)} ${(y + (rnd() - .5) * 8).toFixed(1)})"><ellipse rx="${(r * .55).toFixed(1)}" ry="${(r * .3).toFixed(1)}" fill="#9fae8a" transform="rotate(${rnd() * 360 | 0}) translate(${r.toFixed(1)} 0)"/><circle r="${r.toFixed(1)}" fill="${c}" stroke="#eadccb" stroke-width="${c === '#fffaf3' ? 1.5 : 0}"/><circle r="${(r * .35).toFixed(1)}" fill="${c === '#f2d89a' ? '#c98b5a' : '#fbf1ea'}"/></g>`;
+  }).join('');
+}
+const pcv = document.getElementById('petals'), pctx = pcv.getContext('2d');
+let petals = [], petalOn = false, PW2 = 0, PH2 = 0;
+const PCOL = ['#f0b9a1', '#e8a598', '#fffaf3', '#f2d89a'];
+function addPetal(burst) { petals.push({x: burst ? PW2 * (.3 + Math.random() * .4) : Math.random() * PW2, y: burst ? PH2 * .2 : -20, vx: (Math.random() - .5) * (burst ? 6 : 1), vy: burst ? -2 - Math.random() * 4 : .6 + Math.random() * .8, r: 5 + Math.random() * 5, a: Math.random() * 6.28, va: (Math.random() - .5) * .1, f: Math.random() * 6.28, c: PCOL[Math.random() * 4 | 0]}); }
+function sizePetals() { const r = pcv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); PW2 = r.width; PH2 = r.height; pcv.width = PW2 * d; pcv.height = PH2 * d; pctx.setTransform(d, 0, 0, d, 0, 0); }
+function petalLoop() {
+  if (!petalOn) return;
+  pctx.clearRect(0, 0, PW2, PH2);
+  if (petals.length < 34 && Math.random() < .25) addPetal(false);
+  petals = petals.filter(p => p.y < PH2 + 30);
+  for (const p of petals) {
+    p.vy = Math.min(p.vy + .04, 1.6); p.vx *= .98; p.f += .05; p.x += p.vx + Math.sin(p.f) * .6; p.y += p.vy; p.a += p.va;
+    pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.a); pctx.scale(1, Math.abs(Math.cos(p.f)) * .7 + .3);
+    pctx.fillStyle = p.c; pctx.beginPath(); pctx.ellipse(0, 0, p.r, p.r * .6, 0, 0, 6.283); pctx.fill();
+    if (p.c === '#fffaf3') { pctx.strokeStyle = '#eadccb'; pctx.stroke(); }
+    pctx.restore();
+  }
+  requestAnimationFrame(petalLoop);
+}
+const petalRO = new ResizeObserver(sizePetals); petalRO.observe(pcv);
+if (!reduce) new IntersectionObserver(es => es.forEach(e => { const was = petalOn; petalOn = e.isIntersecting; if (petalOn && !was) requestAnimationFrame(petalLoop); })).observe(pcv);
+document.getElementById('petalBtn').addEventListener('click', () => {
+  if (reduce) return; for (let i = 0; i < 70; i++) addPetal(true);
+  if (G) G.fromTo('#wheart', {scale: 1}, {scale: 1.6, duration: .25, yoyo: true, repeat: 1, transformOrigin: '50% 50%'});
+});
 
 /* ---------- мелкие эффекты ---------- */
 const cur = document.getElementById('cur'); let cx2 = -100, cy2 = -100, tx2 = -100, ty2 = -100;
@@ -604,6 +744,13 @@ function scenes() {
       .from('#boarBody', {x: -460, rotate: -10, ease: 'power2.out'}, '<')
       .from('#bub', {scale: 0, rotate: -20, ease: 'back.out(3)'}, '-=.2')
       .from('#traits li', {x: 60, opacity: 0, stagger: .3, ease: 'power2.out'}, '<');
+    const wt = G.timeline({scrollTrigger: {trigger: '#family', start: 'top top', end: '+=120%', pin: true, scrub: 1}});
+    wt.from('#wGroom', {x: -320, ease: 'power2.out'})
+      .from('#wBride', {x: 320, ease: 'power2.out'}, '<')
+      .from('#archFlowers .fl', {scale: 0, transformOrigin: '50% 50%', stagger: .02, ease: 'back.out(2)'}, '<.1')
+      .from('#wheart', {scale: 0, transformOrigin: '50% 50%', ease: 'back.out(3)'})
+      .from('#wBoars', {y: 90, opacity: 0, ease: 'power2.out'}, '<')
+      .from('.duo li', {y: 40, opacity: 0, stagger: .2}, '<');
     layoutPath();
     const dist = () => track.scrollWidth - innerWidth;
     const h = G.to(track, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: '#route', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
@@ -616,14 +763,16 @@ function scenes() {
   });
   mm.add('(max-width: 899px)', () => {
     G.from('#traits li', {y: 40, opacity: 0, duration: .8, stagger: .12, scrollTrigger: {trigger: '#traits', start: 'top 85%', once: true}});
+    G.from(['#wGroom', '#wBride'], {x: i => i ? 200 : -200, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '#wstage', start: 'top 80%', once: true}});
+    G.from('#archFlowers .fl', {scale: 0, transformOrigin: '50% 50%', stagger: .02, duration: .5, ease: 'back.out(2)', scrollTrigger: {trigger: '#wstage', start: 'top 80%', once: true}});
     halfs.forEach((hf, i) => ST.create({trigger: cards[i], start: 'top 85%', once: true, onEnter: () => reveal(hf)}));
   });
 }
 
 /* ---------- старт ---------- */
 if (anim) document.querySelectorAll('.split').forEach(split);
-Promise.all([loadBoar(), document.fonts ? document.fonts.ready : 0]).then(([im]) => {
-  boarImg = im; build(); setTargets('face', 'snap');
+Promise.all([loadBoar(), loadPair(), document.fonts ? document.fonts.ready : 0]).then(([im, pim]) => {
+  boarImg = im; pairImg = pim; build(); setTargets('face', 'snap');
   if (!reduce) for (const p of parts) { p.x = W / 2 + (Math.random() - .5) * W; p.y = H + Math.random() * 200; }
   heroRO.observe(cv); requestAnimationFrame(tick);
   halfs.forEach(drawHalf); scenes(); intro();
