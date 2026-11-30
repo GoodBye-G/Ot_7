@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Стоянов и Кабан</title>
+<title>Кабан</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap">
 <style>
@@ -112,29 +112,53 @@ h2{font-size:clamp(32px,5vw,56px);font-weight:800}
 @media(max-width:800px){.cta{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:14px}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){.tick div{animation:none}.snort #boarBody{animation:none}html{scroll-behavior:auto}}
+
+/* эффекты */
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;clip-path:inset(100% 0 0 0)}
+.glitch::before{color:var(--sun);animation:gl1 3.4s infinite steps(1)}
+.glitch::after{color:var(--rust);animation:gl2 3.4s infinite steps(1)}
+@keyframes gl1{0%,84%,100%{clip-path:inset(100% 0 0 0);transform:none}86%{clip-path:inset(8% 0 62% 0);transform:translate(-7px,2px)}89%{clip-path:inset(52% 0 22% 0);transform:translate(6px,-2px)}92%{clip-path:inset(30% 0 48% 0);transform:translate(-3px,1px)}}
+@keyframes gl2{0%,85%,100%{clip-path:inset(100% 0 0 0);transform:none}87%{clip-path:inset(64% 0 6% 0);transform:translate(7px,1px)}90%{clip-path:inset(14% 0 70% 0);transform:translate(-6px,-1px)}93%{clip-path:inset(40% 0 35% 0);transform:translate(4px,0)}}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--sun);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .6s steps(3) infinite}
+@keyframes grain{33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-5%)}}
+.cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--sun);border-radius:50%;z-index:70;pointer-events:none;transition:width .2s,height .2s,margin .2s,background .2s;display:none}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,194,26,.12)}
+@media(hover:hover) and (pointer:fine){.cur{display:block}}
+.mag{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.card{transform-style:preserve-3d;position:relative}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,0%),rgba(255,194,26,.18),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.tick div{animation:none;will-change:transform}
+.run{position:fixed;left:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:120px;height:76px;z-index:65;pointer-events:none;animation:across 2.6s linear forwards}
+.run svg{width:100%;height:100%;animation:bob .18s ease-in-out infinite alternate}
+@keyframes across{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes bob{to{transform:translateY(-7px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.glitch::before,.glitch::after,.grain,.run{animation:none!important}.run{display:none}.cur{display:none!important}.tick div{animation:none}.snort #boarBody{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div><div class="grain" aria-hidden="true"></div><div class="cur" id="cur"></div>
 
 <section class="hero" id="top">
-  <canvas id="fx" aria-label="Портрет и кабан из светящихся точек"></canvas>
+  <canvas id="fx" aria-label="Лицо и кабан из светящихся точек"></canvas>
   <header class="nav"><div class="in">
-    <a class="logo" href="#top"><svg viewBox="40 60 350 220" aria-hidden="true"><use href="#boarArt"/></svg>Стоянов</a>
+    <a class="logo" href="#top"><svg viewBox="40 60 350 220" aria-hidden="true"><use href="#boarArt"/></svg>Кабан</a>
     <nav><a href="#kaban">Кабан</a><a href="#route">Маршрут</a><a href="#code">Кодекс</a><a href="#contact">Связь</a></nav>
   </div></header>
   <div class="in">
-    <h1>Стоянов</h1>
-    <p>Упрямый как кабан, надёжный как полный привод. Лицо оцифровано, характер оставлен как есть.</p>
+    <h1 class="glitch" data-text="Кабан">Кабан</h1>
+    <p>Упрямый, тяжёлый, на полном приводе. Лицо оцифровано, характер оставлен как есть.</p>
     <div class="ctl">
       <div class="seg" role="group" aria-label="Что показать">
-        <button id="m-face" aria-pressed="true">Лицо</button>
-        <button id="m-boar" aria-pressed="false">Кабан</button>
-        <button id="m-word" aria-pressed="false">Хрю</button>
+        <button id="m-face" aria-pressed="true" class="mag">Лицо</button>
+        <button id="m-boar" aria-pressed="false" class="mag">Зверь</button>
+        <button id="m-word" aria-pressed="false" class="mag">Хрю</button>
       </div>
-      <a class="btn" href="#contact">Написать</a>
+      <a class="btn mag" href="#contact">Написать</a>
     </div>
-    <div class="hint">Проведите курсором или пальцем по точкам. Клик по холсту — взрыв.</div>
+    <div class="hint">Проведите курсором или пальцем по точкам. Клик по холсту — взрыв, клик по логотипу — стадо.</div>
   </div>
 </section>
 
@@ -149,8 +173,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="bub" id="bub">Хрю. По делу пришли?</div>
   </div>
   <div>
-    <h2>Знакомьтесь: Кабан</h2>
-    <p class="lead">Маскот и альтер эго. Носит кепку и сумку через плечо, как хозяин, и смотрит туда же, куда и вы. Ткните в него.</p>
+    <h2>Это и есть Кабан</h2>
+    <p class="lead">Маскот и второе я. Носит кепку и сумку через плечо и смотрит туда же, куда и вы. Ткните в него.</p>
     <ul class="traits">
       <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 40 26 10l18 30z" fill="none" stroke="#ffc21a" stroke-width="4" stroke-linejoin="round"/><path d="M20 40l6-11 6 11" fill="#ffc21a"/></svg><div><h3>Прёт напролом</h3><p>Если есть цель, обходной путь не рассматривается.</p></div></li>
       <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="18" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="26" cy="26" r="6" fill="#ffc21a"/><path d="M26 8v8M26 36v8M8 26h8M36 26h8" stroke="#ffc21a" stroke-width="4"/></svg><div><h3>Не боится грязи</h3><p>Бездорожье, поле, лес. Колёса чистыми бывают только на витрине.</p></div></li>
@@ -178,14 +202,14 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band" id="contact"><div class="in cta">
   <div><h2>Есть идея? Кабан уже роет.</h2><p class="lead">Проект, поездка или просто поговорить. Пишите, отвечаю быстро.</p></div>
   <div class="links">
-    <a href="https://t.me/" rel="noopener">Telegram <small>@stoyanov_kaban</small></a>
-    <a href="https://instagram.com/" rel="noopener">Instagram <small>@stoyanov.kaban</small></a>
+    <a href="https://t.me/" rel="noopener">Telegram <small>@kaban_4x4</small></a>
+    <a href="https://instagram.com/" rel="noopener">Instagram <small>@kaban.4x4</small></a>
     <a href="mailto:hello@example.com">Почта <small>hello@example.com</small></a>
     <p class="note">Контакты здесь примерные, замените на свои.</p>
   </div>
 </div></section>
 
-<footer><div class="in"><span>© 2026 Стоянов</span><span>Кабан нарисован кодом, лицо собрано из точек.</span></div></footer>
+<footer><div class="in"><span>© 2026 Кабан</span><span>Кабан нарисован кодом, лицо собрано из точек.</span></div></footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <g id="boarArt">
@@ -262,9 +286,9 @@ function build() {
   const a = area();
   shapes.face = faceShape(a);
   shapes.boar = boarImg ? sample((g, w, h) => g.drawImage(boarImg, 0, 0, w, h), 112, 70, a, 140) : [];
-  shapes.word = sample((g, w, h) => { g.fillStyle = '#ffc21a'; g.font = '800 34px Unbounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ХРЮ!', w / 2, h / 2 + 2); }, 120, 52, a, 120);
+  shapes.word = sample((g, w, h) => { g.fillStyle = '#ffc21a'; g.font = '800 30px Unbounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ХРЮ!', w / 2, h / 2 + 2); }, 120, 46, a, 120);
   const n = Math.max(shapes.face.length, shapes.boar.length, shapes.word.length);
-  while (parts.length < n) parts.push({x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: 1, c: '#f1ebdd', tx: 0, ty: 0, tr: 1, a: 1});
+  while (parts.length < n) parts.push({sx: Math.random() * 2 - 1, sy: Math.random() * -1.4, x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: 1, c: '#f1ebdd', tx: 0, ty: 0, tr: 1, a: 1});
   parts.length = n;
   setTargets(mode, true);
 }
@@ -279,6 +303,7 @@ function setTargets(m, keep) {
     else { p.tx = Math.random() * W; p.ty = Math.random() * H; p.tr = .8; p.c = '#3c5244'; p.a = .5; }
     if (reduce || keep === 'snap') { p.x = p.tx; p.y = p.ty; p.r = p.tr; }
   });
+  if (!keep && !reduce) for (const p of parts) { const a = Math.random() * 6.28, f = 8 + Math.random() * 26; p.vx += Math.cos(a) * f; p.vy += Math.sin(a) * f; }
 }
 function burst(x, y) {
   for (const p of parts) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) + 1; const f = 1800 / (d + 40); p.vx += dx / d * f; p.vy += dy / d * f; }
@@ -286,10 +311,12 @@ function burst(x, y) {
 function tick(now) {
   cx.clearRect(0, 0, W, H);
   if (auto && now - lastSwitch > 6500) setTargets(mode === 'face' ? 'boar' : mode === 'boar' ? 'word' : 'face');
+  const sc = reduce ? 0 : Math.min(1, Math.max(0, scrollY / (H || 1))) ** 1.5;
   for (const p of parts) {
+    const gx = p.tx + p.sx * sc * W * .7, gy = p.ty + p.sy * sc * H * .9;
     const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
     if (d2 < 9000) { const d = Math.sqrt(d2) + .1, f = (95 - d) * .09; p.vx += dx / d * f; p.vy += dy / d * f; }
-    p.vx = (p.vx + (p.tx - p.x) * .045) * .84; p.vy = (p.vy + (p.ty - p.y) * .045) * .84;
+    p.vx = (p.vx + (gx - p.x) * .045) * .84; p.vy = (p.vy + (gy - p.y) * .045) * .84;
     p.x += p.vx; p.y += p.vy; p.r += (p.tr - p.r) * .1;
     cx.globalAlpha = p.a; cx.fillStyle = p.c; cx.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
   }
@@ -350,6 +377,54 @@ function scramble(p) {
 pres.forEach(p => p.parentElement.addEventListener('pointerenter', () => scramble(p)));
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target); io.unobserve(e.target); } }), {threshold: .4});
 pres.forEach(p => io.observe(p));
+
+/* ---------- эффекты ---------- */
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+// курсор-кольцо с инерцией
+const cur = document.getElementById('cur'); let cx2 = -100, cy2 = -100, tx2 = -100, ty2 = -100;
+addEventListener('pointermove', e => { tx2 = e.clientX; ty2 = e.clientY; cur.classList.toggle('big', !!e.target.closest('a,button,.stage,.card')); });
+// магнитные кнопки
+if (fine && !reduce) document.querySelectorAll('.mag,.logo,.links a').forEach(el => {
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px,${(e.clientY - r.top - r.height / 2) * .4}px)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+// 3D-наклон карточек с бликом
+if (fine && !reduce) box.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.transform = `perspective(700px) rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 16}deg) translateY(-6px)`; c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%'); });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+});
+// заголовки собираются из случайных букв
+const RU = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ#%@*';
+function decode(el) {
+  if (reduce || el._run) return; el._run = 1; const src = el.textContent, t0 = performance.now();
+  (function st(now) { const k = Math.min(1, (now - t0) / 800), n = Math.floor(src.length * k);
+    el.textContent = src.slice(0, n) + src.slice(n).replace(/\S/g, () => RU[Math.random() * RU.length | 0]);
+    if (k < 1) requestAnimationFrame(st); else { el.textContent = src; el._run = 0; } })(t0);
+}
+const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { decode(e.target); hio.unobserve(e.target); } }), {threshold: .6});
+document.querySelectorAll('h2').forEach(el => { hio.observe(el); el.addEventListener('pointerenter', () => decode(el)); });
+// бегущая строка ускоряется и наклоняется от скорости скролла
+const tk = document.querySelector('.tick div'), prog = document.getElementById('prog');
+let tkx = 0, lastY = scrollY, vel = 0;
+function fxLoop() {
+  const y = scrollY; vel += ((y - lastY) - vel) * .2; lastY = y;
+  tkx -= 1.2 + Math.abs(vel) * .5; const half = tk.scrollWidth / 2; if (-tkx > half) tkx += half;
+  tk.style.transform = `translateX(${tkx}px) skewX(${Math.max(-14, Math.min(14, -vel * .6))}deg)`;
+  prog.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  cx2 += (tx2 - cx2) * .2; cy2 += (ty2 - cy2) * .2; cur.style.transform = `translate(${cx2}px,${cy2}px)`;
+  requestAnimationFrame(fxLoop);
+}
+if (!reduce) requestAnimationFrame(fxLoop);
+// стадо кабанов по низу экрана
+function stampede() {
+  if (reduce) return;
+  for (let i = 0; i < 6; i++) { const d = document.createElement('div'); d.className = 'run'; const s = .6 + Math.random() * .6;
+    d.style.cssText = `animation-delay:${i * 180 + Math.random() * 120}ms;animation-duration:${2.2 + Math.random()}s;width:${120 * s}px;height:${76 * s}px;bottom:${8 + Math.random() * 40}px`;
+    d.innerHTML = '<svg viewBox="40 60 350 220"><use href="#boarArt"/></svg>'; document.body.appendChild(d); setTimeout(() => d.remove(), 4500); }
+}
+document.querySelector('.logo').addEventListener('click', stampede);
+let snorts = 0; stage.addEventListener('click', () => { if (++snorts % 4 === 0) stampede(); });
 }
 </script>
 </body>
