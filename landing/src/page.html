@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Кабан</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;700&display=swap">
+<!-- Стек: Lenis (плавный скролл), GSAP + ScrollTrigger (анимации), three.js + Vanta (облака и птицы). Вшиты при сборке tools/build.py -->
+<!--LIBS-->
+<script>
+  window.REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && window.ScrollTrigger && !REDUCE) document.documentElement.classList.add('anim');
+</script>
+<style>
+/* VOICE occasion: нежный личный лендинг, тёплый и с юмором
+   IDEA открытка из летней поездки: пастельное небо, полутоновая печать, кабан идёт по пунктиру маршрута
+   PICTURE облачное небо Vanta + портрет из какао-точек, который превращается в кабана
+   COLOUR беж #f4ece1, какао #2e221b, персик #f0b9a1, шалфей #b9c4a5, масло #f2d89a
+   TYPE Cormorant Garamond italic + Manrope
+   LAYOUT ноутбук: портрет справа, имя слева внизу с вращающейся печатью; путь едет горизонтально; телефон: колонка */
+:root{color-scheme:light;--bg:#f4ece1;--bg2:#ebdfcf;--card:#fbf6ef;--ink:#2e221b;--dim:#7a685b;--peach:#f0b9a1;--blush:#e8a598;--sage:#b9c4a5;--butter:#f2d89a;--line:#dccdbb}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(72px,10vw,150px)}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;line-height:.95;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(44px,6.4vw,92px)}
+h3{font-size:19px;font-weight:700;margin:0 0 4px}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--dim);max-width:32em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .12em;margin:0 -.06em -.12em}
+.ch{display:inline-block}
+.vanta{position:absolute;inset:0;z-index:0}
+.blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+
+/* прелоадер */
+.pre{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.anim .pre{display:flex}
+.pre svg{width:min(260px,56vw)}
+.pre b{font:500 italic clamp(72px,14vw,170px)/1 "Cormorant Garamond",Georgia,serif}
+.pre span{color:var(--dim)}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:4;padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 italic 28px "Cormorant Garamond",Georgia,serif}
+.logo svg{width:46px;height:34px}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;background:rgba(251,246,239,.6);backdrop-filter:blur(10px);border:1px solid rgba(46,34,27,.08);border-radius:999px;padding:5px}
+.nav nav a{text-decoration:none;font-weight:500;padding:8px 14px;border-radius:999px}
+.nav nav a:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,980px);overflow:hidden;background:linear-gradient(#ecd2c2,var(--bg))}
+.hero canvas#fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y}
+.hero>.in{position:relative;z-index:2;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(32px,7vh,72px);pointer-events:none}
+.hero>.in>*{pointer-events:auto}
+.hero h1{font-size:clamp(96px,17vw,250px);transform-origin:0 100%;margin-left:-.04em}
+.hero p{font-size:clamp(17px,1.5vw,20px);max-width:25em;margin:10px 0 26px}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid rgba(46,34,27,.14);border-radius:999px;padding:4px;background:rgba(251,246,239,.7);backdrop-filter:blur(8px)}
+.seg button{all:unset;cursor:pointer;padding:11px 18px;border-radius:999px;font-weight:700;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.btn i{font-style:normal;transition:transform .3s}
+.btn:hover i{transform:translateX(4px)}
+.hint{font-size:14px;color:var(--dim);margin-top:16px}
+.seal{position:absolute;z-index:3;left:35%;top:18%;width:clamp(120px,11vw,160px);aspect-ratio:1}
+.seal svg{width:100%;height:100%}
+.seal .rot{transform-origin:100px 100px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:899px){.hero,.hero>.in{min-height:max(740px,100svh)}.seal{display:none}}
+
+/* ticker */
+.tick{background:var(--peach);overflow:hidden;white-space:nowrap;padding-block:18px;position:relative;z-index:2}
+.tick div{display:inline-flex;align-items:center;will-change:transform}
+.tick span{font:500 italic clamp(30px,4vw,52px)/1 "Cormorant Garamond",Georgia,serif;padding:0 .5em}
+.tick svg{width:52px;height:34px;flex:none}
+
+/* mascot */
+.mas-sec{position:relative;overflow:hidden;background:var(--bg)}
+.mas{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;min-height:min(100svh,920px)}
+.stage{position:relative;aspect-ratio:1/1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bub{position:absolute;left:4%;top:8%;max-width:62%;background:var(--card);padding:14px 18px;border-radius:22px 22px 22px 6px;font-weight:700;font-size:15px;box-shadow:0 1px 0 rgba(46,34,27,.08);transform-origin:0 100%}
+#boarBody{transform-origin:210px 400px;transform-box:view-box}
+.breath{animation:breath 3.2s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.015,.985)}}
+.snort #boarBody{animation:snort .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes snort{30%{transform:translateY(-26px) rotate(-4deg)}60%{transform:translateY(0) scaleY(.94)}}
+.puff{animation:puff .9s ease-out forwards}
+@keyframes puff{from{opacity:.9;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.6)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.traits{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.traits li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;background:var(--card);border-radius:22px}
+.traits .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.traits svg{width:28px;height:28px}
+.traits p{margin:0;color:var(--dim)}
+@media(max-width:800px){.mas{grid-template-columns:minmax(0,1fr);min-height:0}.stage{max-width:520px;width:100%;margin:0 auto}}
+
+/* путь */
+.route{background:var(--bg2);overflow:hidden;position:relative}
+.hwrap{overflow-x:auto;scrollbar-width:none}
+.anim .hwrap{overflow:visible}
+.htrack{position:relative;display:flex;gap:22px;align-items:flex-start;width:max-content;padding:clamp(64px,9vh,110px) max(5vw,16px) 150px}
+.hintro{width:min(460px,80vw);align-self:center;display:flex;flex-direction:column;gap:22px;padding-right:30px}
+.card{width:clamp(270px,23vw,340px);border-radius:28px;padding:14px 14px 0;display:flex;flex-direction:column;position:relative;transform-style:preserve-3d;transition:box-shadow .3s}
+.card:nth-of-type(2n){margin-top:60px}
+.card canvas{width:100%;aspect-ratio:54/72;display:block;border-radius:18px;background:var(--card)}
+.card .cap{padding:14px 6px 18px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3{font:600 italic 28px/1 "Cormorant Garamond",Georgia,serif}
+.card .cap span{font-size:14px;color:var(--ink);opacity:.7;text-align:right}
+.card .no{position:absolute;top:24px;left:24px;font:600 italic 22px/1 "Cormorant Garamond",Georgia,serif;background:var(--card);border-radius:999px;padding:6px 12px}
+.card:hover{box-shadow:0 18px 40px -20px rgba(46,34,27,.35)}
+.path{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.miniboar{position:absolute;left:0;top:0;width:96px;height:62px;pointer-events:none;z-index:2}
+.miniboar svg{width:100%;height:100%;animation:bob .2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px) rotate(-2deg)}}
+@media(max-width:899px){.htrack{width:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:clamp(64px,9vh,110px) max(5vw,16px)}.hintro{grid-column:1/-1;width:auto;padding:0}.card{width:auto}.card:nth-of-type(2n){margin-top:0}.card:last-of-type{grid-column:1/-1;max-width:420px;width:100%;justify-self:center}.path,.miniboar{display:none}.card .cap{flex-direction:column;gap:4px}.card .cap span{text-align:left}.card h3{font-size:24px}}
+
+/* кодекс */
+.code{background:var(--sage);position:relative;overflow:hidden}
+.manifest{font:500 italic clamp(36px,5.2vw,76px)/1.04 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;max-width:18ch;margin:0;position:relative;z-index:1}
+.manifest .wd{display:inline-block}
+.rules{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(48px,6vw,90px)}
+.rule{background:var(--card);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rule .ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center}
+.rule svg{width:30px;height:30px}
+.rule h3{font:600 italic 28px/1 "Cormorant Garamond",Georgia,serif}
+.rule p{margin:0;color:var(--dim)}
+@media(max-width:1000px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rules{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{position:relative;overflow:hidden;background:var(--bg)}
+.contact .in{position:relative;z-index:1}
+.cta{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;min-height:min(90svh,820px)}
+.cta h2{font-size:clamp(56px,8vw,128px)}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:18px;background:rgba(251,246,239,.8);backdrop-filter:blur(8px);border:1px solid rgba(46,34,27,.08);transition:background .25s,color .25s}
+.links a:hover{background:var(--ink);color:var(--bg)}
+.links small{color:var(--dim);font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.links a:hover small{color:inherit}
+.note{font-size:14px;color:var(--dim);margin:6px 0 0 24px}
+@media(max-width:800px){.cta{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* мелочи */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--blush);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.paper{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--ink);border-radius:50%;z-index:70;pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s;display:none}
+.cur.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(240,185,161,.35);border-color:transparent}
+@media(hover:hover) and (pointer:fine){.cur{display:block}}
+.mag{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.run{position:fixed;left:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:120px;height:78px;z-index:65;pointer-events:none;animation:across 2.6s linear forwards}
+.run svg{width:100%;height:100%;animation:bob .18s ease-in-out infinite alternate}
+@keyframes across{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 40px))}}
+@media(prefers-reduced-motion:reduce){.seal .rot,.breath,.sway,.miniboar svg{animation:none!important}.run,.cur{display:none!important}.snort #boarBody{animation:none}}
+</style>
+</head>
+<body>
+<div class="pre" id="pre" aria-hidden="true">
+  <svg viewBox="40 60 350 220"><use href="#boarArt"/></svg>
+  <b id="preN">0</b>
+  <span>Кабан выходит из облаков</span>
+</div>
+<div class="prog" id="prog"></div><div class="paper" aria-hidden="true"></div><div class="cur" id="cur"></div>
+
+<section class="hero" id="top">
+  <div class="vanta" id="vSky" aria-hidden="true"></div>
+  <canvas id="fx" aria-label="Портрет и кабан из точек"></canvas>
+  <header class="nav"><div class="in">
+    <a class="logo" href="#top"><svg viewBox="40 60 350 220" aria-hidden="true"><use href="#boarArt"/></svg>Кабан</a>
+    <nav><a href="#kaban">Зверь</a><a href="#route">Путь</a><a href="#code">Кодекс</a><a href="#contact">Связь</a></nav>
+  </div></header>
+  <div class="in">
+    <h1 class="split" id="h1">Кабан</h1>
+    <p class="fade">Упрямый, тёплый и на полном приводе. Лицо напечатано точками, характер оставлен как есть.</p>
+    <div class="ctl fade">
+      <div class="seg" role="group" aria-label="Что показать">
+        <button id="m-face" aria-pressed="true" class="mag">Лицо</button>
+        <button id="m-boar" aria-pressed="false" class="mag">Зверь</button>
+        <button id="m-word" aria-pressed="false" class="mag">Хрю</button>
+      </div>
+      <a class="btn mag" href="#contact">Написать <i>→</i></a>
+    </div>
+    <div class="hint fade">Проведите курсором или пальцем по точкам. Клик по портрету — взрыв, по логотипу — стадо.</div>
+  </div>
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200">
+    <defs><path id="circ" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+    <circle cx="100" cy="100" r="98" fill="#fbf6ef"/>
+    <g class="rot"><text font-family="Manrope,sans-serif" font-size="15" font-weight="700" letter-spacing="2.4" fill="#2e221b"><textPath href="#circ">полный привод · грязь не помеха · свои святое · </textPath></text></g>
+    <svg x="58" y="70" width="84" height="60" viewBox="40 60 350 220"><use href="#boarArt"/></svg>
+  </svg></div>
+</section>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<section class="mas-sec" id="kaban">
+  <div class="blob" data-speed="-60" style="width:38vw;height:38vw;left:-12vw;top:8%;background:radial-gradient(circle at 40% 40%,#f6d9c9,transparent 68%)"></div>
+  <div class="blob" data-speed="80" style="width:30vw;height:30vw;right:-8vw;bottom:-6%;background:radial-gradient(circle at 50% 50%,#dfe5d2,transparent 68%)"></div>
+  <div class="in band mas">
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="Кабан. Нажмите, чтобы он хрюкнул">
+      <svg viewBox="0 0 420 420" aria-hidden="true">
+        <defs><clipPath id="stageClip"><circle cx="210" cy="214" r="196"/></clipPath></defs>
+        <circle cx="210" cy="214" r="206" fill="none" stroke="#e8a598" stroke-width="1.5" stroke-dasharray="2 9"/>
+        <g clip-path="url(#stageClip)">
+        <rect width="420" height="420" fill="#f7e3d6"/>
+        <circle id="sun" cx="262" cy="170" r="104" fill="#f2d89a"/>
+        <path d="M-20 300c80-34 150-30 220-10s150 26 240-8v150H-20z" fill="#dfe5d2"/>
+        <path d="M-20 330c90-40 170-36 240-12s150 30 220-6v140H-20z" fill="#cdd5bb"/>
+        <path d="M-20 370c110-30 210-20 300 4s110 14 160 0v80H-20z" fill="#b9c4a5"/>
+        <g class="sway"><path d="M54 372V300" stroke="#8c9a74" stroke-width="4"/><g transform="translate(54 292)"><circle r="16" fill="#f2c45a"/><circle r="7" fill="#7a5640"/></g></g>
+        <g class="sway" style="animation-delay:-1.3s"><path d="M380 360V286" stroke="#8c9a74" stroke-width="4"/><g transform="translate(380 278)"><circle r="14" fill="#f2c45a"/><circle r="6" fill="#7a5640"/></g></g>
+        <g class="sway" style="animation-delay:-2.2s"><path d="M354 372V318" stroke="#8c9a74" stroke-width="4"/><g transform="translate(354 312)"><circle r="10" fill="#f0b9a1"/><circle r="4" fill="#7a5640"/></g></g>
+        <ellipse cx="215" cy="388" rx="140" ry="12" fill="#2e221b" opacity=".12"/>
+        </g>
+        <g id="boarBody"><g class="breath" style="transform-origin:210px 390px;transform-box:view-box"><svg x="20" y="150" width="390" height="245" viewBox="40 60 350 220"><use href="#boarArt"/></svg></g></g>
+        <g id="puffs"></g>
+      </svg>
+      <div class="bub" id="bub">Хрю. По делу пришли?</div>
+    </div>
+    <div>
+      <h2 class="split">Это и есть Кабан</h2>
+      <p class="lead">Маскот и второе я. Носит кепку и сумку через плечо и смотрит туда же, куда и вы. Ткните в него.</p>
+      <ul class="traits" id="traits">
+        <li><span class="ic" style="background:#f6d9c9"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 22 14 5l10 17z" fill="none" stroke="#2e221b" stroke-width="2.2" stroke-linejoin="round"/></svg></span><div><h3>Прёт напролом</h3><p>Если есть цель, обходной путь не рассматривается.</p></div></li>
+        <li><span class="ic" style="background:#e3e8d6"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="#2e221b" stroke-width="2.2"/><circle cx="14" cy="14" r="3" fill="#2e221b"/></svg></span><div><h3>Не боится грязи</h3><p>Бездорожье, поле, лес. Колёса чистыми бывают только на витрине.</p></div></li>
+        <li><span class="ic" style="background:#f7e7bf"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23S4 17 4 10a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13z" fill="none" stroke="#2e221b" stroke-width="2.2" stroke-linejoin="round"/></svg></span><div><h3>Держит своих</h3><p>Стадо не бросают. Ни в лесу, ни в городе.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="route">
+  <div class="hwrap"><div class="htrack" id="htrack">
+    <svg class="path" id="path" aria-hidden="true"><defs><clipPath id="pclip"><rect id="pclipR" x="0" y="0" width="0" height="100%"/></clipPath></defs><path id="pathBg" fill="none" stroke="#2e221b" stroke-opacity=".12" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/><path id="pathFg" fill="none" stroke="#2e221b" stroke-width="2.5" stroke-dasharray="10 9" stroke-linecap="round" clip-path="url(#pclip)"/></svg>
+    <div class="miniboar" id="miniboar" aria-hidden="true"><svg viewBox="40 60 350 220"><use href="#boarArt"/></svg></div>
+    <div class="hintro"><h2 class="split">Путь кабана</h2><p class="lead">Пять мест из одного лета, напечатанных точками. Наведите на кадр: точки под курсором набухают, как лупа.</p></div>
+  </div></div>
+</section>
+
+<section class="band code" id="code">
+  <div class="blob" data-speed="-90" style="width:46vw;height:46vw;right:-14vw;top:-10%;background:radial-gradient(circle,#d3dbc3,transparent 66%)"></div>
+  <div class="in">
+    <p class="manifest" id="manifest">Кабан не ищет лёгких дорог. Он роет свою, тащит своих и возвращается домой грязным, но счастливым.</p>
+    <div class="rules">
+      <div class="rule"><span class="ic" style="background:#f6d9c9"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 22c6-2 8-9 6-16 8 4 12 10 11 17" fill="none" stroke="#2e221b" stroke-width="2.4" stroke-linecap="round"/></svg></span><h3>Клыки для дела</h3><p>Сила нужна, чтобы защищать и пробивать дорогу, а не чтобы пугать.</p></div>
+      <div class="rule"><span class="ic" style="background:#f7e7bf"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="9" width="22" height="13" rx="5" fill="none" stroke="#2e221b" stroke-width="2.4"/><circle cx="10" cy="15.5" r="2" fill="#2e221b"/><circle cx="20" cy="15.5" r="2" fill="#2e221b"/></svg></span><h3>Все колёса ведущие</h3><p>Если застрял, включи пониженную и не ной.</p></div>
+      <div class="rule"><span class="ic" style="background:#f2d89a"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="5" fill="#2e221b"/><path d="M15 3v4M15 23v4M3 15h4M23 15h4M6.5 6.5l3 3M20.5 20.5l3 3M23.5 6.5l-3 3M9.5 20.5l-3 3" stroke="#2e221b" stroke-width="2.4" stroke-linecap="round"/></svg></span><h3>Ищи солнце</h3><p>Поле подсолнухов лучше любого офиса. Хотя бы раз за лето.</p></div>
+      <div class="rule"><span class="ic" style="background:#e3e8d6"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 25h22M7 25V13l8-7 8 7v12" fill="none" stroke="#2e221b" stroke-width="2.4" stroke-linejoin="round"/></svg></span><h3>Возвращайся домой</h3><p>Сколько ни катайся, логово одно.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="vanta" id="vBirds" aria-hidden="true"></div>
+  <div class="in band cta">
+    <div><h2 class="split">Есть идея? Кабан уже роет.</h2><p class="lead">Проект, поездка или просто поговорить. Пишите, отвечаю быстро.</p></div>
+    <div class="links">
+      <a href="https://t.me/" rel="noopener" class="mag">Telegram <small>@kaban_4x4</small></a>
+      <a href="https://instagram.com/" rel="noopener" class="mag">Instagram <small>@kaban.4x4</small></a>
+      <a href="mailto:hello@example.com" class="mag">Почта <small>hello@example.com</small></a>
+      <p class="note">Контакты примерные, замените на свои.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="in"><span>© 2026 Кабан</span><span>Lenis, GSAP и Vanta.js. Лицо напечатано точками.</span></div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="boarArt">
+    <path d="M70 168c-16-6-22 6-14 14" fill="none" stroke="#9c6b52" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#6e4b3b"><rect x="92" y="222" width="24" height="44" rx="10"/><rect x="246" y="222" width="24" height="44" rx="10"/></g>
+    <path d="M66 186c0-60 56-92 138-92 60 0 96 18 116 50l30 46c8 18-6 42-30 42H112c-28 0-46-18-46-46z" fill="#c08a6c"/>
+    <path d="M70 196c6 26 22 36 46 36h178c-30-8-46-26-50-48-60 16-120 18-174 12z" fill="#a8725a"/>
+    <path d="M112 104c30-14 90-18 140-6" fill="none" stroke="#e2b49a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M96 116l8-24 10 18 10-24 10 20 12-24 10 22 12-22 10 22 12-20 10 20 12-18 8 20 12-14 4 22" fill="#5a3d30"/>
+    <g fill="#7d5443"><rect x="128" y="226" width="24" height="44" rx="10"/><rect x="282" y="222" width="24" height="46" rx="10"/></g>
+    <g fill="#3e2a22"><rect x="128" y="260" width="24" height="10" rx="4"/><rect x="282" y="258" width="24" height="10" rx="4"/></g>
+    <path d="M274 112c34-10 66 10 80 40l22 26c8 10 4 26-8 30l-36 10c-28 6-50-8-58-30z" fill="#cf9a7b"/>
+    <path d="M268 120l2-42 28 30z" fill="#a8725a"/><path d="M274 112l2-24 14 16z" fill="#f2b3a6"/>
+    <path d="M292 116c0-34 50-40 56-2z" fill="#b9c4a5"/><path d="M340 108l40 10c2 7-30 8-46 2z" fill="#97a682"/>
+    <path d="M300 112c12-4 30-4 44 0" stroke="#97a682" stroke-width="3" fill="none"/>
+    <circle cx="322" cy="140" r="9" fill="#fffaf3"/><circle id="pupil" cx="324" cy="141" r="4.5" fill="#2e221b"/>
+    <path d="M311 128l20-2" stroke="#5a3d30" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="336" cy="172" r="9" fill="#f2a99a" opacity=".7"/>
+    <ellipse cx="376" cy="190" rx="11" ry="17" fill="#f2b3a6"/><ellipse cx="378" cy="184" rx="2.6" ry="4" fill="#8a4f45"/><ellipse cx="378" cy="197" rx="2.6" ry="4" fill="#8a4f45"/>
+    <path d="M352 210c12-4 18-18 12-32-2 14-10 22-20 26z" fill="#fffaf0"/>
+    <path d="M336 214q10 4 18-2" stroke="#8a4f45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M300 112 196 232" stroke="#3a2c25" stroke-width="9" stroke-linecap="round"/>
+    <rect x="166" y="196" width="46" height="40" rx="9" fill="#3a2c25"/><rect x="172" y="204" width="34" height="5" rx="2" fill="#5a463c"/>
+  </g>
+</defs></svg>
+
+<script id="site-data">/*DATA*/</script>
+<script>
+{
+const D = window.SITE_DATA || {};
+const reduce = window.REDUCE;
+const G = window.gsap, ST = window.ScrollTrigger;
+const anim = document.documentElement.classList.contains('anim');
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const INK = '#2e221b';
+
+/* ---------- Lenis + ScrollTrigger ---------- */
+let lenis = null;
+if (window.Lenis && !reduce) {
+  lenis = new Lenis({lerp: .085, smoothWheel: true});
+  if (anim) { G.registerPlugin(ST); lenis.on('scroll', ST.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); }
+  else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+  e.preventDefault(); if (lenis) lenis.scrollTo(t, {duration: 1.6}); else t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+}));
+
+/* ---------- Vanta: облака и птицы, только пока видны ---------- */
+const vantaCfg = {
+  vSky: () => VANTA.CLOUDS({el: '#vSky', THREE: window.THREE, mouseControls: true, touchControls: true, gyroControls: false, minHeight: 200, minWidth: 200,
+    backgroundColor: 0xf4ece1, skyColor: 0xe6c3b0, cloudColor: 0xf7ece2, cloudShadowColor: 0xb59a8a, sunColor: 0xffc99a, sunGlareColor: 0xffb4a0, sunlightColor: 0xffe3c8, speed: .7}),
+  vBirds: () => VANTA.BIRDS({el: '#vBirds', THREE: window.THREE, mouseControls: true, touchControls: true, gyroControls: false, minHeight: 200, minWidth: 200,
+    backgroundColor: 0xf4ece1, color1: 0x2e221b, color2: 0xe8a598, colorMode: 'lerpGradient', birdSize: .8, wingSpan: 20, speed: 2, separation: 52, alignment: 26, cohesion: 30, quantity: 2})
+};
+const vantas = {};
+if (window.VANTA && window.THREE && !reduce) {
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const id = e.target.id;
+    if (e.isIntersecting && !vantas[id]) { try { vantas[id] = vantaCfg[id](); } catch (err) { console.warn(err); } }
+    else if (!e.isIntersecting && vantas[id]) { vantas[id].destroy(); delete vantas[id]; }
+  }), {rootMargin: '150px'});
+  ['vSky', 'vBirds'].forEach(id => vio.observe(document.getElementById(id)));
+}
+
+/* ---------- частицы героя ---------- */
+const cv = document.getElementById('fx'), cx = cv.getContext('2d'), hero = document.getElementById('top');
+let W = 0, H = 0, dpr = 1, parts = [], shapes = {}, mode = 'face', mx = -9999, my = -9999, lastSwitch = 0, auto = !reduce;
+function area() { return W >= 900 ? {x: W * .5, y: H * .1, w: W * .44, h: H * .78} : {x: W * .06, y: H * .17, w: W * .88, h: H * .36}; }
+function fit(cols, rows, a) { const s = Math.min(a.w / cols, a.h / rows); return {s, ox: a.x + (a.w - cols * s) / 2, oy: a.y + (a.h - rows * s) / 2}; }
+function faceShape(a) {
+  const f = D.face; if (!f || !f.d) return [];
+  const {s, ox, oy} = fit(f.w, f.h, a), out = [];
+  for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) {
+    const v = (f.d.charCodeAt(y * f.w + x) - 48) / 74;
+    if (v > .06) out.push({x: ox + x * s + s / 2, y: oy + y * s + s / 2, r: Math.max(.8, s * 1.05 * Math.sqrt(v)), c: v > .55 ? INK : v > .28 ? '#7a4f3e' : '#c98b78', round: 1});
+  }
+  return out;
+}
+function sample(draw, cols, rows, a, minA) {
+  const o = document.createElement('canvas'); o.width = cols; o.height = rows;
+  const g = o.getContext('2d', {willReadFrequently: true}); draw(g, cols, rows);
+  const px = g.getImageData(0, 0, cols, rows).data, {s, ox, oy} = fit(cols, rows, a), out = [];
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const i = (y * cols + x) * 4;
+    if (px[i + 3] > minA) out.push({x: ox + x * s + s / 2, y: oy + y * s + s / 2, r: Math.max(1, s * .9), c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`});
+  }
+  return out;
+}
+let boarImg = null;
+function loadBoar() {
+  const art = document.getElementById('boarArt').outerHTML.replace('<g id="boarArt"', '<g');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 60 350 220">${art}</svg>`;
+  return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+}
+function build() {
+  const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const a = area();
+  shapes.face = faceShape(a);
+  shapes.boar = boarImg ? sample((g, w, h) => g.drawImage(boarImg, 0, 0, w, h), 116, 73, a, 140) : [];
+  shapes.word = sample((g, w, h) => { g.fillStyle = '#e8a598'; g.font = 'italic 600 40px "Cormorant Garamond", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Хрю!', w / 2, h / 2 + 2); }, 110, 50, a, 120);
+  const n = Math.max(shapes.face.length, shapes.boar.length, shapes.word.length);
+  while (parts.length < n) parts.push({sx: Math.random() * 2 - 1, sy: Math.random() * -1.4, x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: 1, c: INK, tx: 0, ty: 0, tr: 1, a: 1, round: 0});
+  parts.length = n;
+  setTargets(mode, true);
+}
+function setTargets(m, keep) {
+  mode = m; lastSwitch = performance.now();
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.id === 'm-' + m));
+  const t = shapes[m] || [], idx = parts.map((_, i) => i).sort(() => Math.random() - .5);
+  idx.forEach((pi, k) => {
+    const p = parts[pi];
+    if (k < t.length) { const q = t[k]; p.tx = q.x; p.ty = q.y; p.tr = q.r; p.c = q.c; p.a = 1; p.round = q.round || 0; }
+    else { p.tx = Math.random() * W; p.ty = Math.random() * H; p.tr = 1.2; p.c = '#d9b8a6'; p.a = .45; p.round = 1; }
+    if (reduce || keep === 'snap') { p.x = p.tx; p.y = p.ty; p.r = p.tr; }
+  });
+  if (!keep && !reduce) for (const p of parts) { const a = Math.random() * 6.28, f = 8 + Math.random() * 24; p.vx += Math.cos(a) * f; p.vy += Math.sin(a) * f; }
+}
+function burst(x, y) { for (const p of parts) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) + 1, f = 1800 / (d + 40); p.vx += dx / d * f; p.vy += dy / d * f; } }
+function tick(now) {
+  const sc = reduce ? 0 : Math.min(1, Math.max(0, scrollY / (H || 1))) ** 1.5;
+  if (sc < 1 || reduce) {
+    cx.clearRect(0, 0, W, H);
+    if (auto && now - lastSwitch > 6500) setTargets(mode === 'face' ? 'boar' : mode === 'boar' ? 'word' : 'face');
+    for (const p of parts) {
+      const gx = p.tx + p.sx * sc * W * .7, gy = p.ty + p.sy * sc * H * .9, dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+      if (d2 < 9000) { const d = Math.sqrt(d2) + .1, f = (95 - d) * .09; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.vx = (p.vx + (gx - p.x) * .045) * .84; p.vy = (p.vy + (gy - p.y) * .045) * .84;
+      p.x += p.vx; p.y += p.vy; p.r += (p.tr - p.r) * .1;
+      cx.globalAlpha = p.a * (1 - sc * .85); cx.fillStyle = p.c;
+      if (p.round) { cx.beginPath(); cx.arc(p.x, p.y, p.r / 2, 0, 6.283); cx.fill(); } else cx.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
+    }
+    cx.globalAlpha = 1;
+  }
+  if (!reduce) requestAnimationFrame(tick);
+}
+hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+hero.addEventListener('pointerleave', () => { mx = my = -9999; });
+cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top); });
+['face', 'boar', 'word'].forEach(m => document.getElementById('m-' + m).addEventListener('click', () => { auto = false; setTargets(m); if (reduce) tick(0); }));
+const heroRO = new ResizeObserver(() => { build(); if (reduce) tick(0); });
+
+/* ---------- бегущая строка ---------- */
+const tk = document.getElementById('tk');
+const words = ['полный привод', 'грязь не помеха', 'свои святое', 'прём напролом', 'ищи солнце'];
+const row = words.map(w => `<span>${w}</span><svg viewBox="40 60 350 220"><use href="#boarArt"/></svg>`).join('');
+tk.innerHTML = row + row;
+
+/* ---------- маскот ---------- */
+const stage = document.getElementById('stage'), pupils = () => document.querySelectorAll('#pupil'), bub = document.getElementById('bub'), puffs = document.getElementById('puffs');
+const lines = ['Хрю. По делу пришли?', 'Грязь — это земля с характером.', 'Полный привод, полный вперёд.', 'Кепку не трогать.', 'Своих не бросаем.', 'Ещё раз ткнёшь — заряжу клыком.'];
+let li = 0, snorts = 0;
+function snort() {
+  li = (li + 1) % lines.length; bub.textContent = lines[li];
+  if (G && !reduce) G.fromTo(bub, {scale: .6, rotate: -6}, {scale: 1, rotate: 0, duration: .5, ease: 'back.out(3)'});
+  if (reduce) return;
+  stage.classList.remove('snort'); void stage.offsetWidth; stage.classList.add('snort');
+  let h = '';
+  for (let i = 0; i < 7; i++) h += `<circle class="puff" cx="${408 + Math.random() * 6}" cy="${300 + Math.random() * 12}" r="${6 + Math.random() * 7}" fill="#fbf6ef" stroke="#dccdbb" style="--dx:${20 + Math.random() * 40}px;--dy:${-30 + Math.random() * 40}px;transform-box:fill-box;transform-origin:center;animation-delay:${i * 40}ms"/>`;
+  puffs.innerHTML = h; setTimeout(() => { puffs.innerHTML = ''; }, 1300);
+  if (++snorts % 4 === 0) stampede();
+}
+stage.addEventListener('click', snort);
+stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); snort(); } });
+
+/* ---------- путь: полутоновые кадры ---------- */
+const stops = [['forest', 'Горы и лес', 'зелень до горизонта', '#cdd5bb'], ['odesa', 'Одесса', 'опера и шлёпки', '#f0b9a1'], ['city', 'Старый город', 'купола, брусчатка', '#f2d89a'], ['field', 'Подсолнухи', 'июль, жара', '#e3e8d6'], ['niva', 'Бездорожье', 'Нива на закате', '#e8a598']];
+const track = document.getElementById('htrack'), GAL = D.gallery || {};
+track.insertAdjacentHTML('beforeend', stops.map(([k, t, s, c], i) => `<article class="card" style="background:${c}"><span class="no">0${i + 1}</span><canvas data-k="${k}" aria-label="${t}, полутоновый кадр"></canvas><div class="cap"><h3>${t}</h3><span>${s}</span></div></article>`).join(''));
+const cards = [...track.querySelectorAll('.card')];
+const halfs = cards.map(c => ({cv: c.querySelector('canvas'), k: c.querySelector('canvas').dataset.k, p: anim ? 0 : 1, lx: -1e4, ly: -1e4}));
+function drawHalf(h) {
+  const g = GAL[h.k]; if (!g) return;
+  const r = h.cv.getBoundingClientRect(), w = r.width, hh = r.height; if (!w) return;
+  const d = Math.min(2, devicePixelRatio || 1);
+  if (h.cv.width !== Math.round(w * d)) { h.cv.width = Math.round(w * d); h.cv.height = Math.round(hh * d); }
+  const c = h.cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, hh); c.fillStyle = INK;
+  const s = w / g.w, diag = g.w + g.h;
+  for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+    let v = (g.d.charCodeAt(y * g.w + x) - 48) / 74; if (v < .04) continue;
+    const appear = Math.min(1, Math.max(0, h.p * 1.6 - (x + y) / diag * .6));
+    const px = x * s + s / 2, py = y * s + s / 2, dd = Math.hypot(px - h.lx, py - h.ly);
+    const lens = dd < 70 ? 1 + (1 - dd / 70) * .9 : 1;
+    const rad = Math.min(s * .75, s * .55 * Math.sqrt(v) * lens) * appear; if (rad < .25) continue;
+    c.beginPath(); c.arc(px, py, rad, 0, 6.283); c.fill();
+  }
+}
+halfs.forEach((h, i) => {
+  if (!fine || reduce) return;
+  h.cv.addEventListener('pointermove', e => { const r = h.cv.getBoundingClientRect(); h.lx = e.clientX - r.left; h.ly = e.clientY - r.top; drawHalf(h); });
+  h.cv.addEventListener('pointerleave', () => { h.lx = h.ly = -1e4; drawHalf(h); });
+});
+function reveal(h) { if (!G || reduce) { h.p = 1; drawHalf(h); return; } G.to(h, {p: 1, duration: 1.6, ease: 'power2.out', onUpdate: () => drawHalf(h)}); }
+const halfRO = new ResizeObserver(() => halfs.forEach(drawHalf)); halfRO.observe(track);
+
+/* путь пунктиром + бегущий кабанчик */
+const pathSvg = document.getElementById('path'), pathBg = document.getElementById('pathBg'), pathFg = document.getElementById('pathFg'), clipR = document.getElementById('pclipR'), mini = document.getElementById('miniboar');
+let PW = 0, PB = 0;
+const pathY = x => PB + Math.sin(x / 210) * 18 + Math.sin(x / 77) * 5;
+function layoutPath() {
+  PW = track.scrollWidth; const th = track.offsetHeight; PB = th - 70;
+  pathSvg.setAttribute('width', PW); pathSvg.setAttribute('height', th); pathSvg.style.width = PW + 'px'; pathSvg.style.height = th + 'px';
+  let d = 'M0 ' + pathY(0).toFixed(1); for (let x = 12; x <= PW; x += 12) d += ' L' + x + ' ' + pathY(x).toFixed(1);
+  pathBg.setAttribute('d', d); pathFg.setAttribute('d', d);
+}
+function moveMini(x) {
+  clipR.setAttribute('width', Math.max(0, x));
+  const y = pathY(x), slope = (pathY(x + 4) - pathY(x - 4)) / 8;
+  mini.style.transform = `translate(${x - 48}px,${y - 58}px) rotate(${Math.atan(slope) * 57.3}deg)`;
+}
+
+/* ---------- мелкие эффекты ---------- */
+const cur = document.getElementById('cur'); let cx2 = -100, cy2 = -100, tx2 = -100, ty2 = -100;
+addEventListener('pointermove', e => {
+  tx2 = e.clientX; ty2 = e.clientY; cur.classList.toggle('big', !!e.target.closest('a,button,.stage,.card'));
+  const r = stage.getBoundingClientRect(), ex = r.left + r.width * (20 + (322 - 40) / 350 * 390) / 420, ey = r.top + r.height * (150 + (140 - 60) / 220 * 245) / 420, ang = Math.atan2(e.clientY - ey, e.clientX - ex);
+  pupils().forEach(p => { p.setAttribute('cx', (322 + Math.cos(ang) * 4).toFixed(1)); p.setAttribute('cy', (140 + Math.sin(ang) * 4).toFixed(1)); });
+});
+if (fine && !reduce) {
+  document.querySelectorAll('.mag,.logo').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px,${(e.clientY - r.top - r.height / 2) * .4}px)`; });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
+  cards.forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `perspective(900px) rotateY(${(x - .5) * 12}deg) rotateX(${(.5 - y) * 12}deg)`; });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+}
+const prog = document.getElementById('prog');
+let tkx = 0, lastY = scrollY, vel = 0;
+function fxLoop() {
+  const y = scrollY, v = lenis ? lenis.velocity : y - lastY; vel += (v - vel) * .2; lastY = y;
+  tkx -= 1 + Math.abs(vel) * .45; const half = tk.scrollWidth / 2; if (half && -tkx > half) tkx += half;
+  tk.style.transform = `translateX(${tkx}px) skewX(${Math.max(-12, Math.min(12, -vel * .5))}deg)`;
+  prog.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  cx2 += (tx2 - cx2) * .2; cy2 += (ty2 - cy2) * .2; cur.style.transform = `translate(${cx2}px,${cy2}px)`;
+  requestAnimationFrame(fxLoop);
+}
+if (!reduce) requestAnimationFrame(fxLoop);
+function stampede() {
+  if (reduce) return;
+  for (let i = 0; i < 6; i++) { const d = document.createElement('div'), s = .6 + Math.random() * .6; d.className = 'run';
+    d.style.cssText = `animation-delay:${i * 180 + Math.random() * 120}ms;animation-duration:${2.2 + Math.random()}s;width:${120 * s}px;height:${78 * s}px;bottom:${8 + Math.random() * 40}px`;
+    d.innerHTML = '<svg viewBox="40 60 350 220"><use href="#boarArt"/></svg>'; document.body.appendChild(d); setTimeout(() => d.remove(), 4500); }
+}
+document.querySelector('.logo').addEventListener('click', stampede);
+
+/* ---------- GSAP-сцены ---------- */
+function split(el) {
+  const t = el.textContent; el.setAttribute('aria-label', t);
+  el.innerHTML = t.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
+}
+function intro() {
+  if (!anim) return;
+  const n = {v: 0}, preN = document.getElementById('preN');
+  G.timeline()
+    .to(n, {v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: () => { preN.textContent = Math.round(n.v); }})
+    .to('#pre svg', {x: '70vw', duration: .7, ease: 'power3.in'}, '-=.35')
+    .to('#pre', {clipPath: 'circle(0% at 50% 50%)', duration: 1, ease: 'expo.inOut'}, '-=.2')
+    .set('#pre', {display: 'none'})
+    .from('#h1 .ch', {yPercent: 120, rotate: 10, duration: 1.2, stagger: .07, ease: 'expo.out'}, '-=.55')
+    .from('.hero .fade', {y: 30, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out'}, '-=.9')
+    .from('.nav, .seal', {y: -24, opacity: 0, duration: .9}, '<');
+}
+function scenes() {
+  if (!anim) return;
+  const mm = G.matchMedia();
+  G.to('#h1', {scale: 1.15, yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: {trigger: '#top', start: 'top top', end: 'bottom top', scrub: true}});
+  G.to('.seal', {rotate: 200, ease: 'none', scrollTrigger: {trigger: '#top', start: 'top top', end: 'bottom top', scrub: true}});
+  document.querySelectorAll('h2.split').forEach(h => G.from(h.querySelectorAll('.ch'), {yPercent: 120, rotate: 6, duration: 1, stagger: .03, ease: 'expo.out', scrollTrigger: {trigger: h, start: 'top 85%', once: true}}));
+  document.querySelectorAll('.blob').forEach(b => G.to(b, {y: +b.dataset.speed * 3, ease: 'none', scrollTrigger: {trigger: b.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}}));
+  const man = document.getElementById('manifest');
+  man.innerHTML = man.textContent.split(' ').map(w => `<span class="wd">${w}</span>`).join(' ');
+  G.fromTo(man.querySelectorAll('.wd'), {opacity: .18}, {opacity: 1, stagger: .1, ease: 'none', scrollTrigger: {trigger: man, start: 'top 80%', end: 'bottom 45%', scrub: true}});
+  G.from('.rule', {y: 60, opacity: 0, rotate: () => G.utils.random(-4, 4), duration: .9, stagger: .1, ease: 'back.out(1.6)', scrollTrigger: {trigger: '.rules', start: 'top 85%', once: true}});
+  G.from('.links a', {x: 60, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', scrollTrigger: {trigger: '.links', start: 'top 85%', once: true}});
+  mm.add('(min-width: 900px)', () => {
+    const tl = G.timeline({scrollTrigger: {trigger: '#kaban', start: 'top top', end: '+=120%', pin: true, scrub: 1}});
+    tl.from('#sun', {scale: .3, transformOrigin: '50% 50%', ease: 'power2.out'})
+      .from('#boarBody', {x: -460, rotate: -10, ease: 'power2.out'}, '<')
+      .from('#bub', {scale: 0, rotate: -20, ease: 'back.out(3)'}, '-=.2')
+      .from('#traits li', {x: 60, opacity: 0, stagger: .3, ease: 'power2.out'}, '<');
+    layoutPath();
+    const dist = () => track.scrollWidth - innerWidth;
+    const h = G.to(track, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: '#route', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+      onRefresh: layoutPath, onUpdate: s => moveMini(s.progress * dist() + innerWidth * .38)}});
+    moveMini(innerWidth * .38);
+    halfs.forEach((hf, i) => {
+      ST.create({trigger: cards[i], containerAnimation: h, start: 'left 85%', once: true, onEnter: () => reveal(hf)});
+      G.from(cards[i], {rotate: i % 2 ? 4 : -4, ease: 'none', scrollTrigger: {trigger: cards[i], containerAnimation: h, start: 'left right', end: 'center center', scrub: true}});
+    });
+  });
+  mm.add('(max-width: 899px)', () => {
+    G.from('#traits li', {y: 40, opacity: 0, duration: .8, stagger: .12, scrollTrigger: {trigger: '#traits', start: 'top 85%', once: true}});
+    halfs.forEach((hf, i) => ST.create({trigger: cards[i], start: 'top 85%', once: true, onEnter: () => reveal(hf)}));
+  });
+}
+
+/* ---------- старт ---------- */
+if (anim) document.querySelectorAll('.split').forEach(split);
+Promise.all([loadBoar(), document.fonts ? document.fonts.ready : 0]).then(([im]) => {
+  boarImg = im; build(); setTargets('face', 'snap');
+  if (!reduce) for (const p of parts) { p.x = W / 2 + (Math.random() - .5) * W; p.y = H + Math.random() * 200; }
+  heroRO.observe(cv); requestAnimationFrame(tick);
+  halfs.forEach(drawHalf); scenes(); intro();
+  if (anim) ST.refresh();
+});
+}
+</script>
+</body>
+</html>
