@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Стоянов и Кабан</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion: личный лендинг-постер, громкий, с юмором
+   IDEA ночной лес и полный привод: лицо и Кабан собраны из «оцифрованных» точек, как сигнал фар в темноте
+   PICTURE холст частиц на весь первый экран: полутоновое лицо ↔ кабан ↔ слово, точки разбегаются от курсора
+   COLOUR ночной лес #0c130f, кость #f1ebdd, подсолнух #ffc21a (как жёлтые противотуманки), щетина #b0582f
+   TYPE Unbounded 800 + Manrope
+   LAYOUT ноутбук: частицы справа на 60%, имя в левом нижнем углу; телефон: частицы сверху, имя и кнопки под ними */
+:root{color-scheme:dark;--bg:#0c130f;--bg2:#121c16;--ink:#f1ebdd;--dim:#a9b3a6;--sun:#ffc21a;--rust:#b0582f;--line:#2a3a2f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,8vw,120px)}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,5vw,56px);font-weight:800}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:34em}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:3;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Unbounded,sans-serif;letter-spacing:-.02em}
+.logo svg{width:44px;height:33px}
+.nav nav{margin-left:auto;display:flex;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--dim);font-weight:600}
+.nav nav a:hover{color:var(--sun)}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#16241b 0%,var(--bg) 60%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero>.in{position:relative;z-index:2;min-height:min(100svh,940px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,6vh,64px);pointer-events:none}
+.hero>.in>*{pointer-events:auto}
+.hero h1{font-size:clamp(56px,11vw,150px);font-weight:800;max-width:7ch}
+.hero p{font-size:clamp(17px,1.6vw,21px);color:var(--dim);max-width:24em;margin:18px 0 26px}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:rgba(12,19,15,.7);backdrop-filter:blur(6px)}
+.seg button{all:unset;cursor:pointer;padding:11px 18px;border-radius:999px;font-weight:700;color:var(--dim);min-height:22px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.btn:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:var(--sun);color:#1b1404;font-weight:800;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.hint{font-size:14px;color:var(--dim);margin-top:16px}
+@media(max-width:899px){.hero,.hero>.in{min-height:max(720px,100svh)}.hero h1{max-width:none}}
+
+/* ticker */
+.tick{background:var(--sun);color:#1b1404;overflow:hidden;white-space:nowrap;padding-block:16px;font:800 clamp(20px,3vw,34px)/1 Unbounded,sans-serif;letter-spacing:-.02em}
+.tick div{display:inline-block;animation:run 28s linear infinite}
+.tick span{padding-right:.6em}
+.tick b{color:var(--rust);padding-right:.6em}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* mascot */
+.mas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.stage{position:relative;aspect-ratio:4/3;background:radial-gradient(60% 55% at 50% 60%,#1f3226,transparent 70%);border-radius:28px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.bub{position:absolute;left:6%;top:6%;max-width:60%;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:18px 18px 18px 4px;font-weight:700;font-size:15px;transition:transform .25s}
+.bub.pop{transform:scale(1.08) rotate(-2deg)}
+#boarBody{transform-origin:200px 268px;transform-box:view-box}
+.snort #boarBody{animation:snort .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes snort{30%{transform:translateY(-22px) rotate(-4deg)}60%{transform:translateY(0) scaleY(.94)}}
+.puff{animation:puff .9s ease-out forwards}
+@keyframes puff{from{opacity:.9;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.6)}}
+.traits{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
+.traits li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;padding-top:18px;border-top:1px solid var(--line)}
+.traits svg{width:52px;height:52px}
+.traits h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.traits p{margin:0;color:var(--dim)}
+@media(max-width:800px){.mas{grid-template-columns:minmax(0,1fr)}}
+
+/* route */
+.route{background:var(--bg2)}
+.route .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.card{background:#0a0f0c;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--sun)}
+.card pre{margin:0;padding:10px;font:600 6px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--sun);letter-spacing:0;overflow:hidden;flex:1}
+.card:nth-child(2n) pre{color:var(--ink)}
+.card div{padding:12px 14px 16px;border-top:1px solid var(--line)}
+.card h3{font-size:16px;font-weight:700}
+.card span{font-size:14px;color:var(--dim)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card:nth-child(n+4){grid-column:span 1}}
+@media(max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:last-child{grid-column:1/-1}}
+
+/* code */
+.code{background:var(--sun);color:#1b1404}
+.code .lead{color:#4a3a08}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px);margin-top:40px}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding-block:24px;border-top:2px solid #1b1404}
+.rule svg{width:56px;height:56px}
+.rule h3{font-size:clamp(20px,2.2vw,26px);font-weight:800;margin-bottom:6px}
+.rule p{margin:0}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.cta h2{font-size:clamp(40px,5.5vw,80px)}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;text-decoration:none;font-weight:700;font-size:18px;transition:background .2s,color .2s}
+.links a:hover{background:var(--ink);color:var(--bg)}
+.links small{color:var(--dim);font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.links a:hover small{color:inherit}
+.note{font-size:14px;color:var(--dim)}
+@media(max-width:800px){.cta{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none}.snort #boarBody{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <canvas id="fx" aria-label="Портрет и кабан из светящихся точек"></canvas>
+  <header class="nav"><div class="in">
+    <a class="logo" href="#top"><svg viewBox="40 60 350 220" aria-hidden="true"><use href="#boarArt"/></svg>Стоянов</a>
+    <nav><a href="#kaban">Кабан</a><a href="#route">Маршрут</a><a href="#code">Кодекс</a><a href="#contact">Связь</a></nav>
+  </div></header>
+  <div class="in">
+    <h1>Стоянов</h1>
+    <p>Упрямый как кабан, надёжный как полный привод. Лицо оцифровано, характер оставлен как есть.</p>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Что показать">
+        <button id="m-face" aria-pressed="true">Лицо</button>
+        <button id="m-boar" aria-pressed="false">Кабан</button>
+        <button id="m-word" aria-pressed="false">Хрю</button>
+      </div>
+      <a class="btn" href="#contact">Написать</a>
+    </div>
+    <div class="hint">Проведите курсором или пальцем по точкам. Клик по холсту — взрыв.</div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div>
+  <span>Полный привод</span><b>✦</b><span>Грязь не помеха</span><b>✦</b><span>Свои — святое</span><b>✦</b><span>Прём напролом</span><b>✦</b>
+  <span>Полный привод</span><b>✦</b><span>Грязь не помеха</span><b>✦</b><span>Свои — святое</span><b>✦</b><span>Прём напролом</span><b>✦</b>
+</div></div>
+
+<section class="band" id="kaban"><div class="in mas">
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Кабан. Нажмите, чтобы он хрюкнул">
+    <svg viewBox="20 40 380 260" id="boarSvg"><g id="boarBody"><use href="#boarArt"/></g><g id="puffs"></g></svg>
+    <div class="bub" id="bub">Хрю. По делу пришли?</div>
+  </div>
+  <div>
+    <h2>Знакомьтесь: Кабан</h2>
+    <p class="lead">Маскот и альтер эго. Носит кепку и сумку через плечо, как хозяин, и смотрит туда же, куда и вы. Ткните в него.</p>
+    <ul class="traits">
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 40 26 10l18 30z" fill="none" stroke="#ffc21a" stroke-width="4" stroke-linejoin="round"/><path d="M20 40l6-11 6 11" fill="#ffc21a"/></svg><div><h3>Прёт напролом</h3><p>Если есть цель, обходной путь не рассматривается.</p></div></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="18" fill="none" stroke="#ffc21a" stroke-width="4"/><circle cx="26" cy="26" r="6" fill="#ffc21a"/><path d="M26 8v8M26 36v8M8 26h8M36 26h8" stroke="#ffc21a" stroke-width="4"/></svg><div><h3>Не боится грязи</h3><p>Бездорожье, поле, лес. Колёса чистыми бывают только на витрине.</p></div></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 44S8 33 8 20a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="none" stroke="#ffc21a" stroke-width="4" stroke-linejoin="round"/></svg><div><h3>Держит своих</h3><p>Стадо не бросают. Ни в лесу, ни в городе.</p></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band route" id="route"><div class="in">
+  <div class="top"><h2>Маршрут в символах</h2><p class="lead">Пять мест, переведённых в ASCII. Наведите на карточку, и картинка пересоберётся заново.</p></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band code" id="code"><div class="in">
+  <h2>Кодекс кабана</h2>
+  <p class="lead">Четыре правила, которые не обсуждаются.</p>
+  <div class="rules">
+    <div class="rule"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 40c10-4 14-16 10-28 14 6 22 18 20 30" fill="none" stroke="#1b1404" stroke-width="5" stroke-linecap="round"/></svg><div><h3>Клыки для дела</h3><p>Сила нужна, чтобы защищать и пробивать дорогу, а не чтобы пугать.</p></div></div>
+    <div class="rule"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="16" width="40" height="24" rx="8" fill="none" stroke="#1b1404" stroke-width="5"/><circle cx="18" cy="28" r="4" fill="#1b1404"/><circle cx="38" cy="28" r="4" fill="#1b1404"/></svg><div><h3>Четыре колеса ведущие</h3><p>Если застрял, включи пониженную и не ной.</p></div></div>
+    <div class="rule"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="8" fill="#1b1404"/><g stroke="#1b1404" stroke-width="5" stroke-linecap="round"><path d="M28 6v8M28 42v8M6 28h8M42 28h8M12 12l6 6M38 38l6 6M44 12l-6 6M18 38l-6 6"/></g></svg><div><h3>Ищи солнце</h3><p>Поле подсолнухов лучше любого офиса. Хотя бы раз за лето.</p></div></div>
+    <div class="rule"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 44h40M14 44V24l14-12 14 12v20" fill="none" stroke="#1b1404" stroke-width="5" stroke-linejoin="round"/></svg><div><h3>Возвращайся домой</h3><p>Сколько ни катайся, логово одно.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="in cta">
+  <div><h2>Есть идея? Кабан уже роет.</h2><p class="lead">Проект, поездка или просто поговорить. Пишите, отвечаю быстро.</p></div>
+  <div class="links">
+    <a href="https://t.me/" rel="noopener">Telegram <small>@stoyanov_kaban</small></a>
+    <a href="https://instagram.com/" rel="noopener">Instagram <small>@stoyanov.kaban</small></a>
+    <a href="mailto:hello@example.com">Почта <small>hello@example.com</small></a>
+    <p class="note">Контакты здесь примерные, замените на свои.</p>
+  </div>
+</div></section>
+
+<footer><div class="in"><span>© 2026 Стоянов</span><span>Кабан нарисован кодом, лицо собрано из точек.</span></div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="boarArt">
+    <path d="M70 168c-16-6-22 6-14 14" fill="none" stroke="#7a4325" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#3b2216"><rect x="92" y="222" width="24" height="44" rx="8"/><rect x="246" y="222" width="24" height="44" rx="8"/></g>
+    <path d="M66 186c0-60 56-92 138-92 60 0 96 18 116 50l30 46c8 18-6 42-30 42H112c-28 0-46-18-46-46z" fill="#b0582f"/>
+    <path d="M70 196c6 26 22 36 46 36h178c-30-8-46-26-50-48-60 16-120 18-174 12z" fill="#8e4222"/>
+    <path d="M112 102c30-14 90-18 140-6" fill="none" stroke="#e08a55" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <path d="M96 116l8-26 10 20 10-26 10 22 12-26 10 24 12-24 10 24 12-22 10 22 12-20 8 22 12-16 4 24" fill="#3b2216"/>
+    <g fill="#4a2a1a"><rect x="128" y="226" width="24" height="44" rx="8"/><rect x="282" y="222" width="24" height="46" rx="8"/></g>
+    <g fill="#1d120c"><rect x="128" y="260" width="24" height="10" rx="3"/><rect x="282" y="258" width="24" height="10" rx="3"/></g>
+    <path d="M274 112c34-10 66 10 80 40l22 26c8 10 4 26-8 30l-36 10c-28 6-50-8-58-30z" fill="#c4683a"/>
+    <path d="M268 120l2-42 28 30z" fill="#8e4222"/><path d="M274 112l2-24 14 16z" fill="#e59a8a"/>
+    <path d="M292 116c0-34 50-40 56-2z" fill="#ffc21a"/><path d="M340 108l40 10c2 7-30 8-46 2z" fill="#e3a700"/>
+    <path d="M300 112c12-4 30-4 44 0" stroke="#e3a700" stroke-width="3" fill="none"/>
+    <circle cx="322" cy="140" r="9" fill="#f6efe2"/><circle id="pupil" cx="324" cy="141" r="4.5" fill="#120c08"/>
+    <path d="M311 128l20-2" stroke="#3b2216" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="376" cy="190" rx="11" ry="17" fill="#e59a8a"/><ellipse cx="378" cy="184" rx="2.6" ry="4" fill="#5a2c22"/><ellipse cx="378" cy="197" rx="2.6" ry="4" fill="#5a2c22"/>
+    <path d="M352 210c12-4 18-18 12-32-2 14-10 22-20 26z" fill="#f3ead8"/>
+    <path d="M336 214q10 4 18-2" stroke="#5a2c22" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M300 112 196 232" stroke="#141010" stroke-width="9" stroke-linecap="round"/>
+    <rect x="166" y="196" width="46" height="40" rx="8" fill="#141010"/><rect x="172" y="204" width="34" height="5" rx="2" fill="#2e2a28"/>
+  </g>
+</defs></svg>
+
+<script id="site-data">/*DATA*/window.SITE_DATA={"face": {"w": 96, "h": 116, "d": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000012686899<5000000000000000000000000000000000000000000000000000000000000000000000000000000000000139;?CDIGGD<41000000000000000000000000000000000000000000000000000000000000000000000000000000000325>FJILOPOJB?8210000000000000000000000000000000000000000000000000000000000000000000000000012029;8;DJLOOUXXTIDC700000000000000000000000000000000000000000000000000000000000000000000000000044458>@AFIQUVY]_WPNJD:10000000000000000000000000000000000000000000000000000000000000000000000016:;<::;CFEJRY\\]a_ZZWRJC9730000000000000000000000000000000000000000000000000000000000000000000008@@@DEHGKPQRY__`_^`a\\RPIA@;100000000000000000000000000000000000000000000000000000000000000000006AKNORUVX[^`aaeheccfidWTQFF?91000000000000000000000000000000000000000000000000000000000000000018BOZ[[\\]_`cfgggkqsstuvsohbYTND800000000000000000000000000000000000000000000000000000000000000005DOZ][[\\^adfhhijlrtwzzzzzskfa_XH3000000000000000000000000000000000000000000000000000000000000000=LU[\\\\\\\\^acegijlmoruxyzyytlfacaW>000000000000000000000000000000000000000000000000000000000000003DOTZ[\\\\\\]`cegjklooqtwzzzxtngcba\\K300000000000000000000000000000000000000000000000000000000000008IOUYZ]\\\\]`eghjjlopqtvyzzxtpkfb_\\V<0000000000000000000000000000000000000000000000000000000000001BNPTWY]^^`cgihkknprsvxyzzzupkhd_\\ZD0000000000000000000000000000000000000000000000000000000000003FOQUXY]]_abdijmppoqruvxyyxuqmhf_ZZI1000000000000000000000000000000000000000000000000000000000006IOQVXZ\\_``bcjlnqppqqrtwyywspmhe_YXK200000000000000000000000000000000000000000000000000000000000;MPSWZ]^`_^_agknppqrrqswyzzwtpjf_XWL300000000000000000000000000000000000000000000000000000000000?NSXY]_a__\\]ccfkooqqqssvxxxywsng`ZWJ300000000000000000000000000000000000000000000000000000000000APUY[^^\\\\^^]]_ceimqpprqruutuvwphcZWI200000000000000000000000000000000000000000000000000000000001AQVZ[XSMHILRYZ\\^chklnnnmlnooooige^XK400000000000000000000000000000000000000000000000000000000001AQVZVI?;1003<FOSZ``ddhebaa^YTQVX]b[N;00000000000000000000000000000000000000000000000000000000002ERWWH=;:3200005COVXZ[_YO@73206AEFS^Q>00000000000000000000000000000000000000000000000000000009MKKJRWSGCA@<;400007DKQTTQK<0003>JTULGWT>0000000000000000000000000000000000000000000000000000004CFVVKSWPJA4100000003=HQWUPA8322:BFKOMGPVO<00000000000000000000000000000000000000000000000000000760MSMUVOB10000000001=O]hcT@510000028DIPX]WE4000000000000000000000000000000000000000000000000000@62JQOVVNC731001:726:@WkwrXH?000000005HTV\\[FD000000000000000000000000000000000000000000000000000@@HNLQVWRPNJECDHMMMLKLYhrocZTG>;:;<:?FSZW\\L2K600000000000000000000000000000000000000000000000000@MN?@SWXVWYYY[]^^]ZUVSW`hegga`ZXZZY]aaa^YWL5P900000000000000000000000000000000000000000000000003INA08UYXWYZY\\^__ba]ZTSVcofcimjeceghkjgc`ZUZER:00000000000000000000000000000000000000000000000003IO@0DWZYX[ZZ\\\\\\_ca_VQRVcngcglrpjhjllkieaZTYUL400000000000000000000000000000000000000000000000001CRG5KWYYXZYZY]_cfe^TSTYdmg`chorqqqppqlhaYRUZM100000000000000000000000000000000000000000000000004IPQ>MVWXWWWZ]beefeYSTV^iogbcelostrrpnlgaXPS\\W800000000000000000000000000000000000000000000000000?JQJHUVUUVX\\`deee_QMTYclokdabglpuuuqjfc_VOS_Y<00000000000000000000000000000000000000000000000000JVKTHSURRUXZ_aaca[MMVZcluqe`\\`eiqusqlfa\\TOZcQ600000000000000000000000000000000000000000000000000:RVHHSSOQSUX\\]``\\VDOTTZbiiddZV]ahnolie`\\SSa\\I2000000000000000000000000000000000000000000000000000:TNLRRNOQRUVZ\\[YRAJHFJRX_]aYKUZagigec_\\QV[WG00000000000000000000000000000000000000000000000000000CPGHSMMNOPPSVXUM?6136:BC<FRQOSZacec`\\YPV^ZB000000000000000000000000000000000000000000000000000002>4@SLKKLLKLQRNLD100000007]`OPW\\_``]ZUL\\_U900000000000000000000000000000000000000000000000000000000;RMJJIGFHJLLLI;100006@ZjgXMQVZ\\\\ZYQLVWM3000000000000000000000000000000000000000000000000000000004OOKJHFEGFGMLFB;744;P`fhdaSPQTWXWUPLHF:0000000000000000000000000000000000000000000000000000000001GOKKHEBEGJMJHFEFEBFVdhfa\\TPRRTVWVOM@200000000000000000000000000000000000000000000000000000000001GOLLIFFHKMJDIJLQXYZakmfa[TOSUWYXXMA0000000000000000000000000000000000000000000000000000000000002KRLJJFGHJI:6<=:<JTOGHS_WOQSVYZ[ZVI:0000000000000000000000000000000000000000000000000000000000000HVNKKIJJKC100000000000430DW\\\\[ZYQA40000000000000000000000000000000000000000000000000000000000003HVQJIJKJIEB=7;@CA?FRSJIE:BV\\]\\ZVH<00000000000000000000000000000000000000000000000000000000000002BSTLIIJHHHMMC=@HSZZ\\XV]cUJSXY[XOF900000000000000000000000000000000000000000000000000000000000001AQTNIGGFHILLE;528;79DR^aYMMSSSPH=200000000000000000000000000000000000000000000000000000000000001AMRPHDEFEHJJF?81001>LX^[SNLOPOJA5000000000000000000000000000000000000000000000000000000000000001?LOQHBBCFJKJHD?;9=AKVZ_`YROPMJD>2000000000000000000000000000000000000000000000000000000000000000>LKMH@>@FLOQQQQSW`eceefe_WQPJDA;0000000000000000000000000000000000000000000000000000000000000000BNIHF?<<AIQVXY^dkossnjigcZMGB?A80000000000000000000000000000000000000000000000000000000000000000FMGEB?;8;EOORY]agilnjiig`SIA9?C60000000000000000000000000000000000000000000000000000000000000001LLGD?=:78?HFDNSX\\aegecc^UJ@66CE6000000000000000000000000000000000000000000000000000000000000001>MJHC>:8855<?>CHMRUZ_\\[WPF=50<FH8000000000000000000000000000000000000000000000000000000000000006PLHGD?:6640145559<?DJJH@95206CJL;000000000000000000000000000000000000000000000000000000000000006LJIFB>:631000000000001000004?GNM;00000000000000000000000000000000000000000000000000000036102342GNJHFC?;72100376666666667504>ELMLA0000000000000000000000000000000000000000000000000000003;:8<<;6FLHGGDA=942106=<<<<<<<<=;46?FMPNKK:3000000000000000000000000000000000000000000000000000029<<;;80=JJGGDA>;631008<;;;;;<;628@FMPONKPF:4000000000000000000000000000000000000000000000000005;<;;;;:04CJHGDBA=:741007<;;<9635<AHMOPOOMSI9<10000000000000000000000000000000000000000000000059<;;;;;;<309EHGFDB?<:831007::5017=BHMOOPPPQWG9<93000000000000000000000000000000000000000000005:<<;;;;;;;<801<FHGEC@=;96410000149?DGJNPPPQRVV?:;;<81000000000000001972300000000000000000000029<;;;;;;;;;;;<403>FFEDB?=;86422359=@DGKMOQQRSUYK8<;;;<;4000000000000005940000000000000000000048;<;;;;;;;;;;;;;;104?EFDCA?=;9867:<?ADHKMOPPQTVYT=;;;;;;;<822200000000000000000000000000000026:<<;;;;;;;;;;;;;;;<:005?GFEDCA@><;:<?ADFIMORSSUXZV@9<;;;;;;;<;;;:84100000000000000000000001469;<;;;;;;;;;;;;;;;;;;;<8006@FHGGFDBA@??@DHJLPRTUVXZUB8<;;;;;;;;;;;;;<<;8300000000000000000038;<<<;;;;;;;;;;;;;;;;;;;;;;<:105>FKLJIHHFDCDFIKOQTVXZZRA6;;;;;;;;;;;;;;;;;;<<:50000000000000017<<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;303<EMPOMKIGGHIJMQTWYZWK<7;;;;;;;;;;;;;;;;;;;;;;<:5000000000025;<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<7008BJOPPNMMMOQSWYYXPB78<;;;;;;;;;;;;;;;;;;;;;;;;<:610000000;<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<;402:BHMOOOQRUVVSLB97:<;;;;;;;;;;;;;;;;;;;;;;;;;;;<;5000000;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<:6237<ADFHHHE@;87:<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<820000;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<;953245677789;<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<;4000;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<<;::::;;<<<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<810;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<:4;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;32<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<509;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<801;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<902;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;6:<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;<;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"}, "ascii": {"city": ":::`.:`.:+=--+=*=+++c=::=+::+c**+*++=:===+=-=+=*+**+=::+\n-==:`::`:=---=-----:--``=+=`=c**:`.`.`:``:``-=**+***-..=\n-*o-..:`:=--:==-=-==-=:``:::-**+:=++`.-+:::::=+*++**=``-\n=#%` `*=-=:--+====*+=+:::`::+*++:+*+-.-+:::::=+**+*++:`-\n+%%: *c:-----+-==-+=-=:=*=+o%o++:=++:.:=:`:-`=++++*+=:``\n-cc:``::`:=:-+==---==-`:*+*o*=++:=++:.:=---:`=++++++=```\n..:.`.`` :=`:::::```.   `---`.``:=+*=:-:-=:`:-=+++++=---\n--:.`... .`........   .   .. ....```:```:````:.::`::-===\n*ccooc**++-=:`...   ..```:``::-`.``. .`...`.....`````:``\nooccc**ccoooooo*`      .```:`.``  .......... .. ....`.` \nooooooocc*****c*        ..``.  .  ...........   ........\nooooooooxoooocc` .      .``...     .`:-:::````........` \n+*coooooooooooo. .      .`.  ..     :xxxoc*+++++=-:-:::`\n+==+*coooooooo+        .`... ...    `*ccox#oxxx#xxxxxooc\n***+==+*coooox- ..    ... .. ..`.  .`-=++**ccoox##%%%###\nxc****+==+*cco=      .:   ..  .`.   `+**+++++++**coxx#%%\n%%xc****++===+*    . .`        `.  .=xooooocc**++==+++*c\n%%@%#o*+***+===.  .. `.     .  .. ..=ooooxxxxxxxocc**++=\n%%%%%%#o*++**++`  ...        .     .cooooxxxxooxxxxxoooo\n%##%%%%%%xc++**+`..    .     ..`*cc*ooooooooooooooooooox\n%%###%%%#%%#c*+*+=-:  ..      .-:*#xoooooooooooooooooooo\n#%%%%###%%%#%#o*+=::  ..      ...:*ooooooooooooooooooooo\n###%%####%%%%%%#o+    ..      .. .*ooooooooooooooooooooo\n###%%%%#%%#%%%%#%#`   .  :: .  `..-++coooooooooooooooooo\n######%%###%#%%%%#`   .  *- .  ...=--==+*coooooooooooooo\n%%#%%%%%%%##%%%#%x.  .. `*+.    .-+=======+*cooooooooooo\n%%####%#%%%###%#%c . .. =xc=    .+**++=======+*coooooooo\n%%%%######%%####%+  ....c%#o.   .=*c****+========*cooxoo\n#%%%%%%%###%%%%##-  ...-%##%:    :*******++=====--==+*co\n%#%%%%#######%%%#` ..`.o@%##- .  :+++++++++*++==------=+\n##x%%%#xx####x#%#. ...-##%%%= .. `c*++***+++++++===----=\nxxx#%@%%%#####x#+ ....o%##x%o  .`.=%xc++*++++++++++===--\n-=+++ccooxxx##%c ....:#####x#:   ..c%#xc+++*++++++++++==\n=----:-----=+*o*.. .`o%##%%#%c...::cxx##xc+=+++***++++++\n-==---::--:::::-=c*-:++*ccoxx#+:=o#########o++++*+***+++\nxxxooc**===-=--*x%%c-=====--=-::-c##%%#xxx#%##c+++++++++\n%###%##%##%##o-*cx######%%%#xoc+--**=#%###xx%%%#c+++++++", "forest": "xo**==:-++*ooo###x*coox#x##%%#oooooc*+co*c+++coooooc*+*=\nc#xoc==coo#o=++coocooxxoox#####c**=++=*o*+c**+cocoo**==+\n+*=ocxxx#xcc+=+--:=+=+oxx#%#x%x+::---=**+=*c*coooxooocc+\n+:-:.:-`-++=-----=--==*coc=--=-=*++----==-:--*+ccoc**+==\nx*=+=`=**+oc`--==--=:*c*=::=++=-=*+-:-++*-=-=ccoocox#c**\noc=+o#%%%##x::+*=----+*=+ccoxx#o*=-..```:-=*++ooxoox#oo*\n==-:+cx##xx##occxo:::==+***ooxxxo*=:-+```-:-+cxxccx##oc+\nc=cxc*coxx##%o+*=::---+*=::-**--=*o+cxc:.+++c==ccccx##x=\n#**xo*o*cocx%%#%o:`:=++**cc+oocooc+****+=*+-::--++cox#x*\nc-+*+oco*+ocox%##o=:`:=++*+=+*cco*cocccco*++::::-=ooxxxc\n+-=++cxxoc##xox#xxo+:-=*===--+++*cx#o++oocx*-:++-*c*++*o\n:=+===+xxccco###*=+**oc+==++*c*=+co#xc*ccco*ccooccxc**cc\n`+c+=+=-+cc=*x#%%oc+`:=+-::-----+=*x##xo*cc++*+cxxxc*+=*\n::+c++=-=cxc=c##o*:`. :++=-::-+*+.`-=coocco*cc*o*coco=-=\n. .=c**--coo*=:`...... .:=++++=:... ..`--=cx#%###oxxoc*c\n.````:=cox=`...........   ...  .``..... ..`-cooox#%xooc+\n:=c::*+cc: ................   .:``......... -*xoccxxxooc\n*+xo=+oo`   ..................::`....... ... =oooc*xxxoc\nxxco+-=`       ............ :::`........    . =oooc++*+c\n+oo=**:          .........```:`.........      .*xo*:-+*=\n**=-o*            .......-*:::........       . :o+=-+co*\no+oc*`                 .--::`   .   ..         `+:=-:=*c\n+:--`..               .=-.``--`                 -:``:`:=\n=--:``.      .`     `:-=:....:-:``              .`..`-==\n--:``--:`.   +=     ``  .      .:`     `     ..`:*=``-+-\n=-*o=+**++=-*x-   .```...``::-`.:.:`   =- :-+++**:=+*:``\no*==*cc*++=*oo-   ..``...:`:::``````.  `*.:=*c*+=..-*=`.\n*c=-+cocc*-:=-       ...... ...     ..  :::=+**+`````..`\n++-=+*cc*+*+-       ............  ..... :--+**++o+:``:``\n*o*==**c*=*:... .   ..  ....  ...  . .. .:-++++++```.``.\n:-==+*cc*=.   ...` ..     ..    .  .  . .:-++++-`..```:.\n``:=+*cc==.......`..               ..   .:-+++=:`::``:`.\n`:`=+*c+: ..... .`..                .   -+:+*++x++**+++=\n``:=+**-` .......                    .. .:-**+o%###%%#co\n=::=*c+-  .....`.                        `=**+x#x#x###x#\nc*+=*c+` .... ..                         `+*+*%%%%##%%%%\n#xx++c- .... ..                          -**=o%%%%%%%%%%", "field": "+--=--=+*++*x#%@%*=====+cc-=#%#c=:-::-:--==+=:====-`-+-:\n=--===-:`=#%@@@@%#ooc*c*++o@@@@@#*+-::-==-=-`.`:-:=--===\n-::==:::=%@%@@@@@@@@%#o-+#@%%%%%%%-:-.:=:-=-:`=-. -==-``\n==+*=-==#@%%#%%%%%%@#c-*%%%%%###%%o-+:::=+***++=.`++----\n---===-*%%##oo#%##%*::=x%x%%@#x#%%@c:`.:==---:.``:-==`:=\n+=`:..`x%#%#oox%#x- -x#x%####oo#%%%@*.`=-..`.`-=-:-=::--\n-==`..+%%%%%xcooc. +%@%%%%##occ#%##o*:+*+-::.:=++*+*: ..\n  .  .-:+oxxcco*. c@%%%%%%%##x+*ccc*-`:-::-`:`:===++-==`\n   ```::cc*+=cc` o@#%%%%%%%%##*-+cxx*`-`   . `+=-`:-:-+=\n` .=++=+xxc+-c: o@%%%%%%%%%%#%x=cxxo-:=``:``.-+:```:...-\n+:==:::=cxxc=*.x@%%%%%%%%%%%%#%**xo*=::``.. `*--::-+:`  \n=-=:::`:+coo=`x@%%%%%%%%%%%%%%%o*oc*-`::.``. -=++++:-=`-\n:.::`..:=cco`+@######%%%%%%%%%%o*cc+:`.`::. .`:-=+`.=`.=\n:`:`...:-*co+#%%#x##x##%%###%%%x*oc+:--:`:`  ````:-:--:=\n:-:`..  .=cox%%%%%######%###%%%@#oo+==-=-:::``::::``.-:`\n``:-  `:`-cox%%%%%%#%%###%%######oc++=---:-:-`.`:``:::=-\n::::: :=-`+cx####%%%%%%%%%%%####xo*---==--=+==---::==+++\n``.``.``: :coo***c+=-:-----++=oxoxo+---:--==-=+=+-=++===\n:-:=-:-``:-oxoooc*c*``-....=+**.+o*===-----------====-=-\n===++-=+=+++c+`****=+**=`.-++-`:+-:-=-``:---:--=--=-----\n==-++==++*+-`--:+*=+**++``+*+-::``.:::--=====--:-:::-:::\n-+=-==:=++++:.``=*++**++`=+*+++`````=+++==--==-:-::--:::\n--=-:-:=+=**:`+**+++**+=.=*+++*+```-==+=-::-=---::::::::\n--==--===-=*-`*oc++***+=.-c+++*c+-++-==----=---:::::-:::\n=-=----`--:=-:ccocc***+=``*+++++*cc*=-==-=-----+---`::::\n-:--==--=-:-:-*ccoococ+---=*++++*c*==+==+==--:-:.`::`::`\n=--==--===-::=cccooc*+=--=-==----==---++==-===:-=-:`:`::\n-:---=::-+-::--::::::---+=-``````-=---=++=-+---+*+==-:--\n=----=:::----::`````:---==+:`::::-+=+++=++---==+---+++*+\n=-----::------::::::-:`::--:`:::::-===:--=---==-++++-++=\n--+=-:``===---:::::::---===+:`::::==-===-=+:+**+ccc=:==+\n===-:-:-==-===-:::::-:`::::==:::::-**++==+***cc**c*+====\n+=---::=**===-==-::           `::=::-++=+**cc**+*cc++*++\n***===+==+=-. =*+=`            :+c=.`=c*ccc*++++****c**+\n--+*+++**+*-. :c*+.            `*o+`.-*++***+***+*+****+\n+=+==-=++-+-..`*c+             .*oc.`+*++++*+++=+*+===++\n===::=-:::---:.+o*.      .`    .*oo:.**++++++=+++*+=+++=", "odesa": "%%@@@@#ccc*****cc**ccocc*c*++=++*****o#xo%xoccoccco%#o%#\n@@%x#oc*****ccccc**c**c++o++==-*c*cccc%#o%xxccococx%%o%#\n#occ*+**cccccc+*xc+oox*++c*+=--+*cccco%#x%#xococo*o%%o%#\noc++*cc**+*xxc**#o*xoc=--:----:`:=+**o%#x%#xo*oco*o%%o%%\nc++c*+ccc==xxcoo#x+=:``````````:`````-o%x%#oococc*o#%o##\n*+*+o**x*=-o#xcc#+`.``````:```:``````..ox#xo******ccc***\nxccox+*xc+=o##oxx`````````````````.....`*c*ccc*ccccocooo\n**oox**#xc+o#xoo+.`....`....``..........=#xxxo%xoxx%xooo\n-+xxxoc#occx#occ`.`......--`......      .oxoooxooooocccc\n+co#xooxooxoooo*``````-+oxc: ...     .```+ooooccoxoccoxo\n+oooocoo%#ooooo:.````.-++=-.       .=-=+++=+ooxxc-*%xo=`\ncoccoox#@@%oc**-......  ...         ++==-.  .*@%c:*@%c  \no+-=+=x%@%%%occc*+=+.                -=--... :%%xco%#*`:\n@o=:++#%#@@%#ooo**+x`                :=-:``. .#%* -%#*::\n%%#oo*%c=%x`c%*+c=-:...              -=: `:.  #@* `#%c.:\noc*cxccoo*` `*oc*=:.``.             .==:`--:``o#c..oxc=+\nxo=-*o++*+`.:+oo*o=::`  .`:`:::::-====-*oc#occ++=====+c*\n%#o+-=:.`=   +c*+c-``. .::--==-===+=*+=+*+*+++--:::--:-:\nxxxc=-`.``::`.:-::     `-:--:--===-:=::::`:`::::::`:````\noxcc=:::`:==-:=*=.   .`:--=::--===-::-*occcc*+=---::::::\n++-:-:-:```::--:-::++--==+-`:==+++=:==ox#%#####xxxooocc*\n=-:::-=:::::::````:c*-====:::++++=====+:+xx###%%%%%%%%%#\n=:``````::`:::`.`:-c=-===--::=++++==-==..`::--==+**cccox\n=`...`````:::::::::-:----:::-+++++=====::----:--------=+\n=+-:---=======+++++++-::..`=+*+:::::-****+++++=====-----\n-=::-=========------==:`.`:-----:::`:------===-------===\n+*+*****ccccoooooooxc-:``-#####o--:`-x########%###%%%%##\nxxxx####%%%%%%%%%%%%c=-:`c%####%+----*%%##%%%%###%%#####\nxxxxxx##############+=-::o%%%%#%c===-=#%%%%%%#########%%\n####################+=::-#%#####x===--x%%%%%%%%%%##%####\n%%%%%%%%%%%%###%%%%#+-::o%%%%###%o-=--x#################\n######%##%%%%%%%%#%#+-:=%##%#####%*---x%################\n###%##%#%%%%%%%%%%%#+=:o%%%%%%%%#%x==-x%%%#%##%%######xx\n####################*=-#%%%%%%%%%%%c==x%%%%%%%%%%%%#####\n#############x######*-+%##########%x+=c%#########%%%%%%%\n###################x*=*%#####xx####x*ccxxx######x#xxxx##\nxxxxxxxxxxxxxxx##xxoc++x#####x##x##oooxxx###xx##xxxxxxxx", "niva": "ooocooooocccocccccoccc*cxxxxccccoo#####xxxxxxxxxxxxxxxxx\n*********cc*cc**cc*+=+*ooo#o**c*+o*+======--------------\n++*********+**+*c+=-=**+=*xcccc*co=-=======-----::::::::\n++==++++++++***c+==-+c**++occ****=-=====------------::::\n****c*******c+*+=-:=oc*++ooc***c+=+==--------------:::::\nxxxx#xxxxxxox++---=*+=---=+*c**-::---==--------:::::::::\ncooooooooxoco*--==-:::::::::::::::```::-------::::::::::\nccocccccoococ=-=-:::::::::::::::::``````::``:::::--:::::\n*ccccccc***o+:=-::::::::::::::::`::::````-=------::--:-:\n*+*******+xc:=-::```:::::::::::`:===-`.``:++==-cooccoooo\n**c****++cc+o*`:`````:::`````:``:::-:...``-==+ox########\n***c*+co##%@#::::`..````````:``````.`*. ..`o%%%#########\nc**co#%@@@@%-:::::-=`....```````````*@#:..`*%%%%%%%%#%%%\n**o#@@@%%%@%-```:`c@#occooo-.``````=@%@%+=+*#@%%%%%%%%%%\nx%@@@@@@@%%%o--:`.-%@%ocoo+:.```````x%%#*++*x%%%%%%%%%%@\n%oc**c*c*c#####xx+.+#*++==`....````.*ooo*=+coxxxx####xxx\n+:=+=-coo+coccccc=`.:---`.`.........+cooc++coxxxx###o-++\n.:-=--+**-:-:::-=:::``:`.............`--:=*o+:------:-##\n=``..`..`::::`-o+-=+-:`.     . .........-*co=.```````:::\n`  :==-:.`:...cx+*c+::  . ..   .. ...  .+=cc*.......`...\n. :*=+++- .. :#c+*+:::  .  .    .. ... ``-*+:...  .... :\n. `=++-co==` *o--:`..`           ......  :`         . -@\n`  `-=c*+*cc=-.                   ....:.     .=+**+`  `x\n`..  .c*oxox*.                     .....    .oxoocco:  .\n*=:``.:*cco+`  ....                 .....   .o###xox- . \n.`::``..``.  . ....              ........    .=****-   .\n .+*`       .......                ...... .... .....``..\n `...       .  ....        `.        ........`..........\n`. ..        ......        .`       .  ....  `.........`\n`.          `--` ..        `:.           .....   .......\n:.          `::`..     ...````..:..```:::`--:`:`````````\n=.          .````::---=+=::```.`-`=*c***=``:``::::-```..\n*`          .````::+++++=::::`````=*****=``::::::=:`````\n=-`       ..`::::--=+++++-::```:`:+*****-::::::::--::::`\n=--:`````````---:::-+==+=---::::::+****+:::::::::::::```\n=--=---:::::--::=-::==+==-----:::-=*+++=::::::-:---:::::\n+-===--------=-:-:::-====------:--=+++=:--::---::------:"}};/*END*/</script>
+<script>
+{
+const D = window.SITE_DATA || {};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- частицы героя ---------- */
+const cv = document.getElementById('fx'), cx = cv.getContext('2d');
+const hero = document.getElementById('top');
+let W = 0, H = 0, dpr = 1, parts = [], shapes = {}, mode = 'face', mx = -9999, my = -9999, lastSwitch = 0, auto = !reduce;
+
+function area() {
+  // ноутбук: правые 60%; телефон: верхняя половина
+  if (W >= 900) return {x: W * .38, y: H * .08, w: W * .58, h: H * .84};
+  return {x: W * .06, y: H * .1, w: W * .88, h: H * .48};
+}
+function fit(cols, rows, a) {
+  const s = Math.min(a.w / cols, a.h / rows);
+  return {s, ox: a.x + (a.w - cols * s) / 2, oy: a.y + (a.h - rows * s) / 2};
+}
+function faceShape(a) {
+  const f = D.face; if (!f || !f.d) return [];
+  const {s, ox, oy} = fit(f.w, f.h, a), out = [];
+  for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) {
+    const v = (f.d.charCodeAt(y * f.w + x) - 48) / 74;
+    if (v > .1) out.push({x: ox + x * s + s / 2, y: oy + y * s + s / 2, r: Math.max(1, s * .92 * Math.sqrt(v)), c: v > .7 ? '#ffe9a8' : v > .3 ? '#f1ebdd' : '#55705c'});
+  }
+  return out;
+}
+function sample(draw, cols, rows, a, minA) {
+  const o = document.createElement('canvas'); o.width = cols; o.height = rows;
+  const g = o.getContext('2d', {willReadFrequently: true}); draw(g, cols, rows);
+  const px = g.getImageData(0, 0, cols, rows).data, {s, ox, oy} = fit(cols, rows, a), out = [];
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const i = (y * cols + x) * 4;
+    if (px[i + 3] > minA) out.push({x: ox + x * s + s / 2, y: oy + y * s + s / 2, r: Math.max(1, s * .8), c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`});
+  }
+  return out;
+}
+let boarImg = null;
+function loadBoar() {
+  const art = document.getElementById('boarArt').outerHTML.replace('<g id="boarArt"', '<g');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 60 350 220">${art}</svg>`;
+  return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+}
+function build() {
+  const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const a = area();
+  shapes.face = faceShape(a);
+  shapes.boar = boarImg ? sample((g, w, h) => g.drawImage(boarImg, 0, 0, w, h), 112, 70, a, 140) : [];
+  shapes.word = sample((g, w, h) => { g.fillStyle = '#ffc21a'; g.font = '800 34px Unbounded, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ХРЮ!', w / 2, h / 2 + 2); }, 120, 52, a, 120);
+  const n = Math.max(shapes.face.length, shapes.boar.length, shapes.word.length);
+  while (parts.length < n) parts.push({x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: 1, c: '#f1ebdd', tx: 0, ty: 0, tr: 1, a: 1});
+  parts.length = n;
+  setTargets(mode, true);
+}
+function setTargets(m, keep) {
+  mode = m; lastSwitch = performance.now();
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.id === 'm-' + m));
+  const t = shapes[m] || [];
+  const idx = parts.map((_, i) => i).sort(() => Math.random() - .5);
+  idx.forEach((pi, k) => {
+    const p = parts[pi];
+    if (k < t.length) { const q = t[k]; p.tx = q.x; p.ty = q.y; p.tr = q.r; p.c = q.c; p.a = 1; }
+    else { p.tx = Math.random() * W; p.ty = Math.random() * H; p.tr = .8; p.c = '#3c5244'; p.a = .5; }
+    if (reduce || keep === 'snap') { p.x = p.tx; p.y = p.ty; p.r = p.tr; }
+  });
+}
+function burst(x, y) {
+  for (const p of parts) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) + 1; const f = 1800 / (d + 40); p.vx += dx / d * f; p.vy += dy / d * f; }
+}
+function tick(now) {
+  cx.clearRect(0, 0, W, H);
+  if (auto && now - lastSwitch > 6500) setTargets(mode === 'face' ? 'boar' : mode === 'boar' ? 'word' : 'face');
+  for (const p of parts) {
+    const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+    if (d2 < 9000) { const d = Math.sqrt(d2) + .1, f = (95 - d) * .09; p.vx += dx / d * f; p.vy += dy / d * f; }
+    p.vx = (p.vx + (p.tx - p.x) * .045) * .84; p.vy = (p.vy + (p.ty - p.y) * .045) * .84;
+    p.x += p.vx; p.y += p.vy; p.r += (p.tr - p.r) * .1;
+    cx.globalAlpha = p.a; cx.fillStyle = p.c; cx.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
+  }
+  cx.globalAlpha = 1;
+  if (!reduce) requestAnimationFrame(tick);
+}
+hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+hero.addEventListener('pointerleave', () => { mx = my = -9999; });
+cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top); });
+['face', 'boar', 'word'].forEach(m => document.getElementById('m-' + m).addEventListener('click', () => { auto = false; setTargets(m); if (reduce) tick(0); }));
+const heroRO = new ResizeObserver(() => { build(); if (reduce) tick(0); });
+Promise.all([loadBoar(), document.fonts ? document.fonts.ready : 0]).then(([im]) => {
+  boarImg = im; build(); setTargets('face', 'snap');
+  for (const p of parts) { p.x = W / 2 + (Math.random() - .5) * W; p.y = H + Math.random() * 200; }
+  heroRO.observe(cv); requestAnimationFrame(tick);
+});
+
+/* ---------- маскот ---------- */
+const stage = document.getElementById('stage'), pupil = document.getElementById('pupil'), bub = document.getElementById('bub'), puffs = document.getElementById('puffs');
+const lines = ['Хрю. По делу пришли?', 'Грязь — это земля с характером.', 'Полный привод, полный вперёд.', 'Кепку не трогать.', 'Своих не бросаем.', 'Ещё раз ткнёшь — заряжу клыком.'];
+let li = 0;
+addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  const ex = r.left + r.width * (322 - 20) / 380, ey = r.top + r.height * (140 - 40) / 260;
+  const ang = Math.atan2(e.clientY - ey, e.clientX - ex);
+  pupil.setAttribute('cx', (322 + Math.cos(ang) * 4).toFixed(1)); pupil.setAttribute('cy', (140 + Math.sin(ang) * 4).toFixed(1));
+});
+function snort() {
+  li = (li + 1) % lines.length; bub.textContent = lines[li];
+  bub.classList.add('pop'); setTimeout(() => bub.classList.remove('pop'), 250);
+  if (reduce) return;
+  stage.classList.remove('snort'); void stage.offsetWidth; stage.classList.add('snort');
+  let h = '';
+  for (let i = 0; i < 7; i++) h += `<circle class="puff" cx="${385 + Math.random() * 6}" cy="${192 + Math.random() * 10}" r="${5 + Math.random() * 6}" fill="#a9b3a6" style="--dx:${20 + Math.random() * 40}px;--dy:${-20 + Math.random() * 40}px;transform-box:fill-box;transform-origin:center;animation-delay:${i * 40}ms"/>`;
+  puffs.innerHTML = h; setTimeout(() => { puffs.innerHTML = ''; }, 1300);
+}
+stage.addEventListener('click', snort);
+stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); snort(); } });
+
+/* ---------- ASCII-маршрут ---------- */
+const stops = [['forest', 'Горы и лес', 'Зелень до горизонта'], ['odesa', 'Одесса', 'Опера, фонтан, шлёпки'], ['city', 'Старый город', 'Купола и брусчатка'], ['field', 'Подсолнухи', 'Июль, жара, поле'], ['niva', 'Бездорожье', 'Нива, закат, гипс']];
+const A = D.ascii || {}, box = document.getElementById('cards');
+box.innerHTML = stops.map(([k, t, s]) => `<article class="card"><pre data-k="${k}"></pre><div><h3>${t}</h3><span>${s}</span></div></article>`).join('');
+const pres = [...box.querySelectorAll('pre')];
+pres.forEach(p => { p.textContent = A[p.dataset.k] || ''; });
+function sizeAscii() { pres.forEach(p => { const cols = (A[p.dataset.k] || '').indexOf('\n') || 56; p.style.fontSize = ((p.parentElement.clientWidth - 20) / (cols * .6)).toFixed(2) + 'px'; }); }
+const asciiRO = new ResizeObserver(sizeAscii); asciiRO.observe(box);
+const GLYPH = '.:-=+*#%@01';
+function scramble(p) {
+  if (reduce || p._run) return; p._run = 1;
+  const src = A[p.dataset.k] || '', t0 = performance.now();
+  (function step(now) {
+    const k = Math.min(1, (now - t0) / 900), lines = src.split('\n'), n = lines.length;
+    p.textContent = lines.map((ln, y) => y / n < k ? ln : ln.replace(/[^ \n]/g, () => GLYPH[Math.random() * GLYPH.length | 0])).join('\n');
+    if (k < 1) requestAnimationFrame(step); else { p.textContent = src; p._run = 0; }
+  })(t0);
+}
+pres.forEach(p => p.parentElement.addEventListener('pointerenter', () => scramble(p)));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target); io.unobserve(e.target); } }), {threshold: .4});
+pres.forEach(p => io.observe(p));
+}
+</script>
+</body>
+</html>
