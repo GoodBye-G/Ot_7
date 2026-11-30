@@ -481,17 +481,17 @@ function caption(slide, text, y = CAP_Y) {
     });
     const cw = 3.85, gap = (CW - 3 * cw) / 2;
     const pts = [
-      ["FaHistory", "Від перших BBS до глобальних платформ — п’ять етапів"],
+      ["FaHistory", `Від BBS до глобальних платформ${NB}— п’ять етапів`],
       ["FaPaperPlane", "В Україні соцмережі стали головним джерелом новин"],
       ["FaUserShield", "Цифрова гігієна знижує ризики"],
     ];
     for (let i = 0; i < 3; i++) {
       const a = "A" + (i + 2);
       const x = M + i * (cw + gap);
-      card(s, x, 3.45, cw, 2.6, nm(a, "Card"));
-      await iconCircle(s, x + 0.7, 3.45 + 0.65, 0.85, pts[i][0], a, "Icon");
+      // без фону-картки: колонки розділені лише повітрям, щоб не повторювати «картковий» шаблон
+      await iconCircle(s, x + 0.45, 3.85, 0.9, pts[i][0], a, "Icon");
       s.addText(pts[i][1], {
-        x: x + 0.3, y: 4.7, w: cw - 0.6, h: 1.2, fontSize: 22, color: WHITE, align: "left", valign: "top", margin: 0, isTextBox: true,
+        x, y: 4.55, w: cw - 0.2, h: 1.3, fontSize: 24, color: WHITE, align: "left", valign: "top", margin: 0, isTextBox: true,
         objectName: nm(a, "Text"),
       });
     }
